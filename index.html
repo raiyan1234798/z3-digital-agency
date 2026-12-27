@@ -166,6 +166,38 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visib
 .imgStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.imgCard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit}.imgCard img{width:100%;height:128px;object-fit:cover;display:block}.imgCard div{padding:12px 14px}.imgCard b{font-size:15px}.imgCard p{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.45}.imgCard:hover{box-shadow:0 6px 18px #1c2b2614}
 @media(max-width:760px){.imgStrip{grid-template-columns:1fr 1fr 1fr;gap:10px}.imgCard img{height:82px}.imgCard div{padding:9px 10px}.imgCard p{display:none}.imgCard b{font-size:13px}}
 @media(max-width:380px){.imgStrip{gap:8px}.imgCard img{height:64px}.imgCard b{font-size:12px}}
+
+/* Premium minimal + real-time interactive layer */
+:root{--ink:#14201a;--accent:#146c43;--accent2:#0f5132;--soft:#eaf4ee;--gold:#b7791f}
+body{letter-spacing:-.01em;background:linear-gradient(180deg,#f7f8f6,#f1f4f1)}
+h1,h2,h3{letter-spacing:-.025em}.card{border-radius:18px;box-shadow:0 1px 2px #14201a08,0 10px 30px #14201a08;transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 2px 4px #14201a0a,0 16px 38px #14201a12}.kpi b{font-variant-numeric:tabular-nums}
+.top{position:sticky;top:0;z-index:30;background:#f7f8f6e8;backdrop-filter:blur(14px);padding:12px 2px;border-bottom:1px solid #e3e7e299}
+.btn{border-radius:12px}.btn:hover{background:var(--accent2)}.btnS{border-radius:10px}.btnS:hover{filter:brightness(.97)}
+.nav{border-radius:12px}.nav.on{font-weight:800}.side{background:#fbfcfb}
+.liveDot{width:9px;height:9px;border-radius:50%;background:#16a34a;display:inline-block;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #16a34a55}70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.livePill{display:inline-flex;gap:7px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:99px;padding:8px 12px;font-size:12.5px;font-weight:800}
+.bell{position:relative;background:#fff;border:1px solid var(--line);width:44px;height:44px;border-radius:13px;font-size:19px}
+.bell em{position:absolute;top:-6px;right:-6px;background:#b42318;color:#fff;font-style:normal;font-size:11px;font-weight:900;min-width:20px;height:20px;border-radius:99px;display:grid;place-items:center;padding:0 5px}
+.gsearch{position:relative;flex:1 1 240px;max-width:430px}.gsearch input{height:44px;border-radius:13px;background:#fff}
+.gres{position:absolute;top:50px;left:0;right:0;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px #14201a26;padding:8px;z-index:60;max-height:60dvh;overflow:auto}
+.gres button{display:flex;width:100%;justify-content:space-between;gap:10px;text-align:left;background:#fff;padding:11px;border-radius:11px}.gres button:hover{background:var(--soft)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#fff;z-index:90;box-shadow:-24px 0 60px #14201a2b;padding:22px;overflow:auto;animation:slidein .25s ease}
+@keyframes slidein{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.scrim{position:fixed;inset:0;background:#14201a66;z-index:85}.note{padding:13px 0;border-bottom:1px solid #eef1ee}.note button{margin-top:7px}
+.chartRow{display:grid;grid-template-columns:110px 1fr 74px;gap:10px;align-items:center;margin:12px 0;font-size:13px}
+.chartBar{height:12px;background:#e8ede9;border-radius:99px;overflow:hidden}.chartBar i{display:block;height:100%;background:linear-gradient(90deg,#2e9e62,#146c43);border-radius:99px;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.funnel{display:grid;gap:8px}.funnel div{background:var(--soft);border-radius:12px;padding:10px 13px;display:flex;justify-content:space-between;transition:all .4s}
+.deal[draggable=true]{cursor:grab}.deal.dragging{opacity:.45;transform:rotate(1.5deg)}.col{transition:background .2s,outline .2s}.col.over{background:#dcefe2;outline:2px dashed #2e9e62}
+input[type=range]{accent-color:var(--accent);padding:0;border:0;height:28px;cursor:pointer}
+.thread{display:grid;gap:8px;margin:12px 0}.bubble{max-width:88%;padding:10px 13px;border-radius:16px;line-height:1.45;font-size:14px;background:#f1f4f1}
+.bubble.me{justify-self:end;background:var(--soft);border-bottom-right-radius:5px}.bubble.them{border-bottom-left-radius:5px}
+.replyRow{display:flex;gap:8px}.replyRow input{flex:1}.timer{font-variant-numeric:tabular-nums;font-weight:900;color:var(--accent2)}
+.act{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #eef1ee}.act i{width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-style:normal}
+.flash{animation:flash 1s ease}@keyframes flash{0%{background:#dcf2e3}100%{background:transparent}}
+@media(max-width:860px){.top{top:0}.gsearch{order:3;flex-basis:100%;max-width:none}.livePill{display:none}}
+@media(horizontal-viewport-segments:2){.drawer{right:auto;left:0;width:calc(env(viewport-segment-width 0 0,50vw) - 16px)}}
 </style></head><body><div id="root"></div>
 <script>
 const $=s=>document.querySelector(s),fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -416,5 +448,143 @@ const d=document.createElement('div');d.className='tour';d.innerHTML=`<small sty
 <div class="row"><button class="btn2" onclick="endTour()">Skip</button>${tourStep?'<button class="btn2" onclick="tourStep--;showTour()">Back</button>':''}<button class="btn" onclick="tourStep++;showTour()">${tourStep==steps.length-1?'Finish':'Next →'}</button></div>`;
 document.body.append(d)}
 function endTour(){tourStep=-1;document.querySelector('.tour')?.remove()}
+
+/* ===== Real-time interactive layer (demo simulation, cross-module sync) ===== */
+if(!DB.v3){DB.activity=[{icon:'📣',text:'Silver Lady campaign crossed 4.0x ROAS',when:'Just now'},{icon:'🎯',text:'Casa Interiors moved to Proposal',when:'12 min ago'},{icon:'🧾',text:'Silver Lady invoice paid',when:'1 hr ago'}];
+DB.notifs=[{icon:'✔️',text:'2 approvals waiting for client decision',view:'approvals',read:false},{icon:'💬',text:'New WhatsApp enquiry from Meera Jewels',view:'enquiries',read:false},{icon:'🔁',text:'Temple City Veg retainer at risk',view:'portal',read:false}];
+DB.enquiries.forEach(e=>e.thread=e.thread||[{who:'them',text:e.msg}]);DB.tasks.forEach(t=>{t.elapsed=t.elapsed||0;t.runningSince=null});
+DB.v3=1;save()}
+let liveOn=true,liveTick=0;
+function act(icon,text,viewName){DB.activity.unshift({icon,text,when:'Just now'});DB.activity=DB.activity.slice(0,30);
+DB.notifs.unshift({icon,text,view:viewName||view,read:false});DB.notifs=DB.notifs.slice(0,30);save()}
+function renderKeep(){const y=scrollY;render();scrollTo(0,y)}
+function unread(){return DB.notifs.filter(n=>!n.read).length}
+function openNotifs(){const d=document.createElement('div');d.id='ndrawer';
+d.innerHTML=`<div class="scrim" onclick="closeNotifs()"></div><aside class="drawer"><div class="sec"><h3>🔔 Notifications</h3><button class="btnS" onclick="closeNotifs()">Close</button></div>
+<button class="btn2" onclick="DB.notifs.forEach(n=>n.read=true);save();closeNotifs();renderKeep()">Mark all read</button>
+${DB.notifs.map((n,i)=>`<div class="note" style="${n.read?'opacity:.55':''}"><b>${n.icon} ${esc(n.text)}</b><br><button class="btnS" onclick="openNotif(${i})">Open →</button></div>`).join('')||'<p class="mut">No notifications.</p>'}</aside>`;
+document.body.append(d)}
+function closeNotifs(){document.getElementById('ndrawer')?.remove()}
+function openNotif(i){DB.notifs[i].read=true;save();const v=DB.notifs[i].view;closeNotifs();can(v)?go(v):renderKeep()}
+function gSearch(q){const box=document.getElementById('gres');if(!box)return;query=q;
+if(q.trim().length<2){box.innerHTML='';return}
+const hits=[];
+DB.clients.filter(match).forEach(c=>hits.push(['🤝 Client',c.name+' · '+fmt(c.retainer)+'/mo','clients']));
+DB.leads.filter(match).forEach(l=>hits.push(['🎯 Lead',l.name+' · '+l.stage,'leads']));
+DB.campaigns.filter(match).forEach(c=>hits.push(['📣 Campaign',c.client+' · '+c.name,'campaigns']));
+DB.invoices.filter(match).forEach(i=>hits.push(['🧾 Invoice',i.no+' · '+i.client+' · '+i.status,'invoices']));
+DB.tasks.filter(match).forEach(t=>hits.push(['✅ Task',t.title+' · '+t.status,'tasks']));
+box.innerHTML=`<div class="gres">${hits.slice(0,9).map(h=>`<button onclick="query='';go('${h[2]}')"><span><b>${h[0]}</b><br><span class="mut">${esc(h[1])}</span></span><span>→</span></button>`).join('')||'<p class="mut" style="padding:11px">No matches. Try a client, lead or campaign.</p>'}</div>`}
+function shell(inner){const m=MODS.find(x=>x[0]==view);
+$('#root').innerHTML=`<div class="app"><aside class="side"><div class="logo"><div class="mark">Z3</div><div><h2>Z3 Digital Agency</h2><small>Agency OS · Demo</small></div></div>${navHTML()}
+<div class="grp">Session</div><button class="nav" onclick="startTour()"><span class="ic">🧭</span>Guided tour</button>
+<button class="nav" onclick="logout()"><span class="ic">↩</span>Logout (${esc(user.name)})</button></aside>
+<main class="main"><div class="top"><div><h1>${m[1]}</h1><div class="sub">${m[5]} · <span class="tag a">Demo · sample data</span></div></div>
+<div class="gsearch"><input placeholder="🔎 Search clients, leads, campaigns, invoices…" oninput="gSearch(this.value)" aria-label="Global search"><div id="gres"></div></div>
+<div class="row"><span class="livePill"><span class="liveDot"></span>${liveOn?'Live demo':'Paused'} <button class="btnS" onclick="liveOn=!liveOn;renderKeep()">${liveOn?'Pause':'Resume'}</button></span>
+<button class="bell" onclick="openNotifs()" aria-label="Notifications">🔔${unread()?`<em>${unread()}</em>`:''}</button>
+<button class="btn2" onclick="startTour()">🧭 Tour</button><button class="btn" onclick="quickAdd()">+ Add</button></div></div>${inner}</main></div>
+<nav class="bnav">${[['dashboard','🏠','Home'],['clients','🤝','Clients'],['campaigns','📣','Ads'],['leads','🎯','Leads'],['more','☰','More']].filter(x=>can(x[0])).map(x=>`<button class="${view==x[0]?'on':''}" onclick="go('${x[0]}')"><i>${x[1]}</i>${x[2]}</button>`).join('')}</nav><div id="ov"></div>`}
+function channelChart(){const chs=[...new Set(DB.campaigns.map(c=>c.channel))],mx=Math.max(...chs.map(ch=>DB.campaigns.filter(c=>c.channel==ch).reduce((a,c)=>a+c.revenue,0)),1);
+return chs.map(ch=>{const cs=DB.campaigns.filter(c=>c.channel==ch),r=cs.reduce((a,c)=>a+c.revenue,0),sp=cs.reduce((a,c)=>a+c.spend,0);
+return `<div class="chartRow"><b>${ch}</b><div class="chartBar"><i style="width:${r/mx*100}%"></i></div><span class="tag g">${(r/sp).toFixed(1)}x ROAS</span></div>`}).join('')}
+function vDashboard2(){const stages=['New','Contacted','Meeting','Proposal','Negotiation','Won'];
+return vDashboard()+`<div class="grid2"><div class="card"><div class="sec"><h3>📊 Revenue by channel — live</h3><button class="btnS" onclick="go('reports')">Reports</button></div>${channelChart()}
+<p class="mut">Updates instantly when budgets, approvals or campaign status change. ${liveOn?'Live simulation is ON.':'Live simulation paused.'}</p></div>
+<div class="card"><div class="sec"><h3>🎯 Pipeline funnel</h3><button class="btnS" onclick="go('leads')">Drag pipeline</button></div><div class="funnel">
+${stages.map(st=>{const ls=DB.leads.filter(l=>l.stage==st);return `<div><span><b>${st}</b> · ${ls.length} leads</span><b>${fmt(ls.reduce((a,l)=>a+l.value,0))}/mo</b></div>`}).join('')}</div></div></div>
+<div class="card"><div class="sec"><h3>⚡ Live activity</h3><span class="livePill"><span class="liveDot"></span>Cross-module sync</span></div>
+${DB.activity.slice(0,7).map(a=>`<div class="act"><i>${a.icon}</i><div><b>${esc(a.text)}</b><div class="mut">${esc(a.when)}</div></div></div>`).join('')}</div>`}
+VIEWS.dashboard=vDashboard2;
+function vLeads2(){const stages=['New','Contacted','Meeting','Proposal','Negotiation','Won'];
+return tools('Search leads, source, owner…')+`<div class="sec"><h3>CRM pipeline · ${fmt(DB.leads.reduce((s,l)=>s+l.value,0))}/mo total</h3><span class="mut">Drag cards between stages (or use Move →)</span><button class="btn" onclick="addForm('lead')">+ Add lead</button></div>
+<div class="pipe">${stages.map(st=>`<div class="col" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="dropLead(event,'${st}')">
+<h4>${st} <span class="tag">${DB.leads.filter(l=>l.stage==st).length}</span></h4>
+${DB.leads.filter(l=>l.stage==st&&match(l)).map(l=>`<div class="deal" draggable="true" ondragstart="dragLead(event,${l.id})" ondragend="this.classList.remove('dragging')"><b>${esc(l.name)}</b><span class="tag p">${esc(l.source)}</span>
+<p class="mut" style="margin:7px 0">${fmt(l.value)}/mo · ${esc(l.owner)}<br>Follow-up ${l.follow}</p>
+${st!='Won'?`<button class="btnS grn" onclick="advanceLead(${l.id})">Move →</button>`:''} <button class="btnS" onclick="convertLead(${l.id})">Convert</button></div>`).join('')||'<p class="mut">Drop leads here</p>'}</div>`).join('')}</div>`}
+VIEWS.leads=vLeads2;
+let dragId=null;
+function dragLead(e,id){dragId=id;e.dataTransfer.setData('text/plain',id);e.target.classList.add('dragging')}
+function dropLead(e,st){e.preventDefault();const l=DB.leads.find(x=>x.id==(dragId||e.dataTransfer.getData('text/plain')));if(!l)return;
+l.stage=st;act('🎯',l.name+' moved to '+st,'leads');save();renderKeep();toast(l.name+' → '+st+' · dashboard funnel updated')}
+function advanceLead(id){const st=['New','Contacted','Meeting','Proposal','Negotiation','Won'],l=DB.leads.find(x=>x.id==id);
+l.stage=st[Math.min(5,st.indexOf(l.stage)+1)];act('🎯',l.name+' moved to '+l.stage,'leads');save();renderKeep();toast(l.name+' → '+l.stage)}
+function convertLead(id){const l=DB.leads.find(x=>x.id==id);
+if(!DB.clients.some(c=>c.name==l.name))DB.clients.push({id:nid(DB.clients),name:l.name,industry:'New client',city:'—',services:l.source,retainer:l.value,status:'Onboarding',health:'New',phone:'—'});
+l.stage='Won';act('🤝',l.name+' converted to client','clients');save();renderKeep();toast(l.name+' converted — now in Clients + Onboarding')}
+function projCamp(id,val){const c=DB.campaigns.find(x=>x.id==id),b=+val,ratio=c.spend?c.revenue/c.spend:0;
+const set=(k,v)=>{const el=document.getElementById(k+id);if(el)el.textContent=v};
+set('bud',fmt(b));set('proj',fmt(b*ratio));set('proas',ratio.toFixed(1)+'x');set('pconv',Math.round(c.conv*(b/Math.max(c.budget,1))))}
+function applyBudget(id,val){const c=DB.campaigns.find(x=>x.id==id);c.budget=+val;
+act('📣',c.client+' budget set to '+fmt(c.budget)+' · projected ROAS '+(c.revenue/c.spend).toFixed(1)+'x','campaigns');save();renderKeep();toast('Budget updated — dashboard + reports synced')}
+function vCampaigns2(){const ch=['All','Meta Ads','Google Ads','WhatsApp','Instagram'];
+const list=DB.campaigns.filter(c=>(filter=='All'||c.channel==filter)&&match(c));
+return tools('Search campaign, client, channel…')+`<div class="chips" style="margin-bottom:13px">${ch.map(c=>`<button class="chip ${filter==c?'on':''}" onclick="filter='${c}';renderKeep()">${c}</button>`).join('')}<button class="btn" style="margin-left:auto" onclick="addForm('campaign')">+ Campaign</button></div>
+<div class="grid keep2">${kpi('Total ad spend',fmt(spend()),liveOn?'Live simulation updating':'Paused','#f59e0b')}${kpi('Revenue attributed',fmt(campRev()),'Sample attribution','#059669')}${kpi('Blended ROAS',(campRev()/spend()).toFixed(2)+'x','Revenue ÷ spend','#146c43')}${kpi('Conversions',DB.campaigns.reduce((s,c)=>s+c.conv,0).toLocaleString('en-IN'),'Leads + orders','#b3541e')}</div>
+<div class="card"><h3 style="margin-bottom:6px">🎚️ Budget simulator — drag a slider</h3><p class="mut" style="margin-bottom:10px">Projected revenue, conversions and ROAS recalculate instantly. Release to apply everywhere.</p>
+${list.map(c=>`<div style="padding:14px 0;border-bottom:1px solid #eef1ee"><div class="row" style="justify-content:space-between"><div><b>${esc(c.client)}</b> <span class="tag">${esc(c.channel)}</span><div class="mut">${esc(c.name)} · spent ${fmt(c.spend)} · ${c.conv} conv. · CTR ${(c.clicks/c.impr*100).toFixed(1)}%</div></div>
+<span class="tag ${c.status=='Live'?'g':'a'}">${c.status}</span></div>
+<input type="range" min="5000" max="200000" step="5000" value="${c.budget}" oninput="projCamp(${c.id},this.value)" onchange="applyBudget(${c.id},this.value)" aria-label="Budget for ${esc(c.client)}">
+<div class="row" style="justify-content:space-between"><span class="mut">Budget <b id="bud${c.id}">${fmt(c.budget)}</b></span><span class="mut">Projected revenue <b id="proj${c.id}">${fmt(c.budget*c.revenue/c.spend)}</b></span>
+<span class="mut">Projected conv. <b id="pconv${c.id}">${Math.round(c.conv)}</b></span><span class="tag g" id="proas${c.id}">${(c.revenue/c.spend).toFixed(1)}x ROAS</span>
+<button class="btnS" onclick="toggleCamp(${c.id})">${c.status=='Live'?'⏸ Pause':'▶ Resume'}</button></div>
+<div class="bar" style="margin-top:8px"><i style="width:${Math.min(100,c.spend/c.budget*100)}%"></i></div></div>`).join('')||'<p class="mut">No campaigns match.</p>'}</div>`}
+VIEWS.campaigns=vCampaigns2;
+function toggleCamp(id){const c=DB.campaigns.find(x=>x.id==id);c.status=c.status=='Live'?'Paused':'Live';
+act('📣',c.client+' campaign '+c.status.toLowerCase(),'campaigns');save();renderKeep();toast(c.name+' '+c.status.toLowerCase()+' (demo)')}
+function setPost(id,st){const p=DB.posts.find(x=>x.id==id);p.status=st;
+act('🗓️',p.client+' post '+st.toLowerCase()+': '+p.title,'content');save();renderKeep();toast('Post → '+st)}
+function cyclePost(id){const p=DB.posts.find(x=>x.id==id);setPost(id,p.status=='Draft'?'Approved':p.status=='Approved'?'Scheduled':'Published (demo)')}
+function vContent2(){return tools('Search content, client, platform…')+vContent().replace(/DB\.posts\.map/g,'DB.posts.filter(match).map')}
+VIEWS.content=vContent2;
+function sendReply(id){const inp=document.getElementById('rep'+id),e=DB.enquiries.find(x=>x.id==id),t=inp.value.trim();if(!t)return;
+e.thread=e.thread||[{who:'them',text:e.msg}];e.thread.push({who:'me',text:t});e.status='Replied';
+setTimeout(()=>{e.thread.push({who:'them',text:'Thanks! Please share the details.'});act('💬',e.name+' replied on '+e.channel+' (demo)','enquiries');save();if(view=='enquiries')renderKeep()},1400);
+act('💬','Reply sent to '+e.name+' on '+e.channel+' (demo)','enquiries');save();renderKeep();toast('Demo reply sent — watch the thread')}
+function replyEnq(id){const e=DB.enquiries.find(x=>x.id==id);e.thread=e.thread||[{who:'them',text:e.msg}];
+e.thread.push({who:'me',text:'Hi '+e.name+'! Thanks for reaching out. Our team will share packages and past results shortly. (demo auto-reply)'});
+e.status='Replied';act('🤖','Auto-reply sent to '+e.name,'enquiries');save();renderKeep();toast('Demo auto-reply sent on '+e.channel)}
+function vEnquiries2(){return tools('Search enquiries…')+`<div class="hero"><h2>WhatsApp + Instagram enquiry automation</h2><p>Demo model only — type a reply and watch the thread update. No real messages are sent.</p></div>
+<div class="grid2">${DB.enquiries.filter(match).map(e=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(e.name)}</b><span class="tag ${e.channel=='WhatsApp'?'g':'p'}">${e.channel}</span></div>
+<div class="thread">${(e.thread||[{who:'them',text:e.msg}]).map(m=>`<div class="bubble ${m.who}">${esc(m.text)}</div>`).join('')}</div>
+<p class="mut">🤖 ${esc(e.auto)}</p><div class="replyRow" style="margin-top:11px"><input id="rep${e.id}" placeholder="Type a reply…" onkeydown="if(event.key=='Enter')sendReply(${e.id})"><button class="btn" onclick="sendReply(${e.id})">Send</button></div>
+<div class="row" style="margin-top:11px"><span class="tag ${e.status=='New'?'a':'g'}">${e.status}</span><button class="btnS" onclick="replyEnq(${e.id})">Auto-reply (demo)</button><button class="btnS grn" onclick="enqToLead(${e.id})">Convert to lead</button></div></div>`).join('')||'<div class="card">No enquiries match.</div>'}</div>`}
+VIEWS.enquiries=vEnquiries2;
+function enqToLead(id){const e=DB.enquiries.find(x=>x.id==id);
+if(!DB.leads.some(l=>l.name==e.name))DB.leads.push({id:nid(DB.leads),name:e.name,source:e.channel,value:40000,stage:'New',owner:'Priya',follow:'2026-12-29'});
+e.status='Replied';act('🎯',e.name+' enquiry converted to lead','leads');save();renderKeep();toast(e.name+' added to CRM pipeline')}
+function setItem(k,id,st){const x=DB[k].find(y=>y.id==id);x.status=st;
+if(k=='approvals'&&st=='Approved'){if(x.kind=='Budget'&&x.amount){const c=DB.campaigns.find(c=>c.client==x.client);if(c)c.budget+=x.amount}
+if(x.kind=='Creative'){const p=DB.posts.find(p=>p.client==x.client&&p.status=='Draft');if(p)p.status='Approved'}}
+act(k=='approvals'?'✔️':'⭐',(x.client||'')+' '+(x.title||x.msg||k)+' → '+st,k);save();renderKeep();toast('Updated → '+st+' · synced across modules')}
+function markPaid(id){const i=DB.invoices.find(x=>x.id==id);i.status='Paid';
+act('🧾',i.client+' invoice '+i.no+' paid · '+fmt(i.amount),'invoices');save();renderKeep();toast('Invoice paid — revenue, profit + reports updated')}
+function fmtTimer(sec){sec=Math.max(0,Math.floor(sec));return String(Math.floor(sec/3600)).padStart(2,'0')+':'+String(Math.floor(sec%3600/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+function taskSecs(t){return (t.elapsed||0)+(t.runningSince?(Date.now()-t.runningSince)/1000:0)}
+function toggleTimer(id){const t=DB.tasks.find(x=>x.id==id);
+if(t.runningSince){t.elapsed=taskSecs(t);t.runningSince=null;const hrs=t.elapsed/3600;
+const person=DB.timesheet.find(p=>t.owner.includes(p.name));if(person)person.hours=Math.round((person.hours+hrs)*10)/10;
+act('⏱️','Timer stopped: '+t.title+' · '+fmtTimer(t.elapsed),'workload');toast('Logged '+fmtTimer(t.elapsed)+' to timesheet')}
+else{t.runningSince=Date.now();t.status='In progress';act('⏱️','Timer started: '+t.title,'tasks');toast('Timer running ⏱️')}
+save();renderKeep()}
+function cycleTask(id){const t=DB.tasks.find(x=>x.id==id);t.status=t.status=='To do'?'In progress':'Done';
+if(t.status=='Done'&&t.runningSince){t.elapsed=taskSecs(t);t.runningSince=null}
+act('✅','Task '+t.status.toLowerCase()+': '+t.title,'tasks');save();renderKeep();toast('Task → '+t.status)}
+function vTasks2(){return tools('Search tasks, owner, priority…')+`<div class="card"><div class="sec"><h3>Team tasks · live timers</h3><button class="btn" onclick="addForm('task')">+ Add task</button></div>
+${table(['Task','Owner','Due','Priority','Status','Timer',''],DB.tasks.filter(match).map(t=>`<tr><td><b>${esc(t.title)}</b></td><td>${esc(t.owner)}</td><td>${t.due}</td>
+<td><span class="tag ${t.priority=='High'?'r':'a'}">${t.priority}</span></td><td><span class="tag ${t.status=='Done'?'g':t.status=='In progress'?'c':'a'}">${t.status}</span></td>
+<td><span class="timer" data-timer="${t.id}">${fmtTimer(taskSecs(t))}</span><br><button class="btnS ${t.runningSince?'red':'grn'}" onclick="toggleTimer(${t.id})">${t.runningSince?'⏸ Stop + log':'▶ Start'}</button></td>
+<td><button class="btnS grn" onclick="cycleTask(${t.id})">Advance</button> <button class="btnS red" onclick="del('tasks',${t.id})">Delete</button></td></tr>`).join(''))}
+<p class="mut">Stopping a timer logs hours into Workload &amp; Timesheet automatically.</p></div>`}
+VIEWS.tasks=vTasks2;
+setInterval(()=>{document.querySelectorAll('[data-timer]').forEach(el=>{const t=DB.tasks.find(x=>x.id==el.dataset.timer);if(t)el.textContent=fmtTimer(taskSecs(t))})},1000);
+setInterval(()=>{if(!liveOn||!user||document.hidden||document.querySelector('.modal,.tour,#ndrawer'))return;
+const live=DB.campaigns.filter(c=>c.status=='Live');if(!live.length)return;liveTick++;
+const c=live[liveTick%live.length],add=Math.round(180+Math.random()*520);
+c.spend=Math.min(c.budget,Math.round(c.spend+add));c.revenue=Math.round(c.revenue+add*(c.revenue/Math.max(c.spend,1))*(0.9+Math.random()*0.35));
+c.clicks+=Math.round(add/28);c.impr+=Math.round(add*3.4);if(liveTick%3==0)c.conv+=1;save();
+if(view=='dashboard'||view=='campaigns'||view=='reports')renderKeep()},9000);
+
 render();
 </script></body></html>

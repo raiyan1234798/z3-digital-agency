@@ -20,3 +20,6 @@ All simulated/sample data; live versions need Meta/Google/WhatsApp Business/SEO 
 
 ## Update — dashboard images (27 Dec 2026)
 Minimal flat SVG image cards on dashboard (Campaigns / Content / Leads), ~1KB each, lazy-loaded, clickable to modules, adaptive mobile.
+
+## Update — professional real-time interactive (27 Dec 2026)
+Premium minimal UI (sticky glass top bar, subtle shadows, live pill). Real-time demo layer: live campaign simulation (pause/resume, updates dashboard/campaigns/reports), global search, notification bell + drawer, live activity feed, channel revenue chart + pipeline funnel, drag-and-drop CRM pipeline, campaign budget sliders with instant projected revenue/conversions/ROAS, content approve/schedule, WhatsApp/Instagram reply threads with simulated customer reply, approvals that sync campaign budgets/content, invoice-paid sync to revenue/profit/reports, task timers that log into timesheet, search/filter in leads/campaigns/content/enquiries/tasks. Cross-module sync via shared state + activity/notifications. Still front-end demo/sample data; live ads/messaging need client API access.
