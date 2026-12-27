@@ -163,6 +163,9 @@ body{background:#f6f7f5;color:#1c2b26}
 .avatar{background:#e7f2ea!important;color:#14532d}.stars{color:#b45309}.chk input{accent-color:#177245}
 .lcard,.hero,.card,.tile{animation:none}.tour{background:#1c2b26}
 input:focus-visible,select:focus-visible,textarea:focus-visible,.btn:focus-visible,.role:focus-visible{outline-color:#17724566}
+.imgStrip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.imgCard{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:inherit}.imgCard img{width:100%;height:128px;object-fit:cover;display:block}.imgCard div{padding:12px 14px}.imgCard b{font-size:15px}.imgCard p{color:var(--mut);font-size:13px;margin-top:3px;line-height:1.45}.imgCard:hover{box-shadow:0 6px 18px #1c2b2614}
+@media(max-width:760px){.imgStrip{grid-template-columns:1fr 1fr 1fr;gap:10px}.imgCard img{height:82px}.imgCard div{padding:9px 10px}.imgCard p{display:none}.imgCard b{font-size:13px}}
+@media(max-width:380px){.imgStrip{gap:8px}.imgCard img{height:64px}.imgCard b{font-size:12px}}
 </style></head><body><div id="root"></div>
 <script>
 const $=s=>document.querySelector(s),fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -240,6 +243,7 @@ function tools(ph){return `<div class="row" style="margin-bottom:13px"><input cl
 const match=o=>JSON.stringify(o).toLowerCase().includes(query.toLowerCase());
 function vDashboard(){const roas=(campRev()/spend()).toFixed(2);
 return `<section class="hero"><span class="pill">DEMO · SAMPLE DATA</span><h2 style="margin-top:10px">Welcome back, ${esc(user.name)}</h2><p>Clients, leads, Meta/Google/WhatsApp/Instagram campaigns, content, invoices and team — one agency command centre. WhatsApp/Instagram automation is demo-only.</p><div class="ctaRow"><button class="cta" onclick="go('leads')">🎯 Grow pipeline →</button><button class="cta2" onclick="go('campaigns')">View campaign ROAS</button><button class="cta2" onclick="go('enquiries')">Answer enquiries</button></div><div class="proof"><span><b>${roas}x</b> blended ROAS</span><span><b>${DB.clients.filter(c=>c.status=='Active').length}</b> active clients</span><span><b>${DB.campaigns.filter(c=>c.status=='Live').length}</b> live campaigns</span><span>★★★★★ <b>4.9</b> sample rating</span></div></section>
+<div class="imgStrip"><button class="imgCard" onclick="go('campaigns')"><img src="img-campaigns.svg" alt="Campaign growth chart" loading="lazy" decoding="async"><div><b>Campaigns</b><p>Meta, Google, WhatsApp &amp; Instagram ROAS</p></div></button><button class="imgCard" onclick="go('content')"><img src="img-content.svg" alt="Social content on a phone" loading="lazy" decoding="async"><div><b>Content</b><p>Posts planned, approved &amp; scheduled</p></div></button><button class="imgCard" onclick="go('leads')"><img src="img-leads.svg" alt="Lead funnel" loading="lazy" decoding="async"><div><b>Leads</b><p>Enquiries to won clients, one pipeline</p></div></button></div>
 <div class="grid keep2">${kpi('Revenue collected',fmt(rev()),DB.invoices.filter(i=>i.status=='Paid').length+' paid invoices','#059669')}
 ${kpi('Expenses',fmt(exp()),'Shown separately below','#dc2626')}${kpi('Profit',fmt(rev()-exp()),'Revenue − expenses','#6d28d9')}
 ${kpi('Ad spend / ROAS',fmt(spend()),roas+'x return on ad spend','#f59e0b')}</div>

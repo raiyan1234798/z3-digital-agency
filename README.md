@@ -17,3 +17,6 @@ Sources: groviaos.com, adssarthi.com, graphytte.com, agencflow.com, neersoft.com
 UI simplified to previous-demo style: flat white/light, one green accent, no heavy gradients/glow, one-screen no-password login kept.
 R&D (how agency software works): GoHighLevel (CRM, funnels, automations, reputation, client sub-accounts), AgencyAnalytics (white-label client reporting), HubSpot/Zoho (CRM + proposals), ClickUp/Productive (workload, timesheets, profitability), Hootsuite/Buffer (social inbox + approvals), plus India tools (GST billing, WhatsApp). Missing vs that set and now added: proposals/quotations, client onboarding checklist, ad-budget + creative approvals, social inbox & Google reviews, SEO/website tasks, lead forms, WhatsApp broadcast (demo), client portal/report sharing, retainer renewals, team workload/timesheet.
 All simulated/sample data; live versions need Meta/Google/WhatsApp Business/SEO APIs and client access.
+
+## Update — dashboard images (27 Dec 2026)
+Minimal flat SVG image cards on dashboard (Campaigns / Content / Leads), ~1KB each, lazy-loaded, clickable to modules, adaptive mobile.
