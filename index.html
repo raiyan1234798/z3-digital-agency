@@ -1,0 +1,248 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Z3 Digital Agency — Agency OS Demo</title>
+<style>
+*{box-sizing:border-box;margin:0}body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#eef1fb;color:#17203a}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}
+:root{--navy:#101736;--violet:#6d28d9;--cyan:#06b6d4;--pink:#ec4899;--green:#059669;--amber:#d97706;--red:#dc2626;--mut:#64748b;--line:#e2e8f0}
+.login{min-height:100dvh;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 15% 0%,#7c3aed66,transparent),radial-gradient(800px 500px at 90% 100%,#06b6d455,transparent),linear-gradient(145deg,#0b1026,#1e1b4b 55%,#312e81)}
+.lcard{width:min(920px,100%);background:#ffffff12;border:1px solid #ffffff2a;backdrop-filter:blur(16px);border-radius:28px;padding:34px;color:#fff;box-shadow:0 30px 80px #0008}
+.logo{display:flex;gap:14px;align-items:center}.mark{width:58px;height:58px;border-radius:17px;display:grid;place-items:center;font-weight:900;font-size:22px;background:linear-gradient(135deg,var(--cyan),var(--violet),var(--pink));box-shadow:0 12px 30px #7c3aed66}
+.lcard h1{font-size:clamp(30px,5vw,48px);letter-spacing:-.03em;margin:22px 0 8px}.lcard p{color:#cbd5e1;line-height:1.55}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}.role{text-align:left;background:#fff;color:#17203a;border-radius:20px;padding:20px;transition:.2s}.role:hover{transform:translateY(-3px);box-shadow:0 18px 40px #0006}
+.role b{font-size:19px;display:block;margin:10px 0 5px}.role span{color:var(--mut);font-size:13px;line-height:1.45;display:block}.ric{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:23px}
+.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#f59e0b22;color:#fbbf24;font-size:12px;font-weight:700}
+.app{display:grid;grid-template-columns:268px 1fr;min-height:100dvh}
+.side{background:linear-gradient(180deg,#0b1026,#1e1b4b 60%,#2e1065);color:#e2e8f0;padding:20px 14px;position:sticky;top:0;height:100dvh;overflow:auto}
+.side .logo{padding:2px 6px 18px}.side .mark{width:46px;height:46px;font-size:18px;border-radius:14px}.side h2{font-size:17px;color:#fff}.side small{color:#a5b4fc}
+.grp{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#818cf8;margin:18px 8px 7px;font-weight:800}
+.nav{width:100%;display:flex;gap:11px;align-items:center;text-align:left;background:transparent;color:#cbd5e1;padding:10px;border-radius:13px;font-weight:600;font-size:14px}
+.nav:hover{background:#ffffff14;color:#fff}.nav.on{background:linear-gradient(90deg,#6d28d9,#2563eb);color:#fff;box-shadow:0 8px 22px #6d28d955}
+.ic{width:34px;height:34px;flex:0 0 34px;border-radius:10px;display:grid;place-items:center;font-size:17px;color:#fff}
+.main{padding:24px;max-width:1440px;width:100%;margin:auto;padding-bottom:96px}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.top h1{font-size:clamp(25px,4vw,36px);letter-spacing:-.03em}.sub{color:var(--mut);margin-top:4px}
+.btn{background:linear-gradient(135deg,var(--violet),#2563eb);color:#fff;padding:11px 16px;border-radius:13px;font-weight:750;box-shadow:0 8px 20px #6d28d940}
+.btn2{background:#fff;color:#334155;border:1px solid var(--line);padding:10px 14px;border-radius:13px;font-weight:700}
+.btnS{padding:7px 10px;border-radius:9px;background:#eef2ff;color:#4338ca;font-weight:700;font-size:12.5px}.btnS.red{background:#fef2f2;color:var(--red)}.btnS.grn{background:#ecfdf5;color:var(--green)}
+.hero{border-radius:24px;padding:26px;color:#fff;background:radial-gradient(600px 260px at 90% 0%,#ec489966,transparent),linear-gradient(120deg,#111827,#4c1d95 55%,#1d4ed8);box-shadow:0 20px 45px #312e8133;margin-bottom:18px}
+.hero h2{font-size:clamp(23px,4vw,34px);letter-spacing:-.02em}.hero p{color:#dbeafe;margin-top:7px;line-height:1.55;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px;box-shadow:0 8px 26px #1e293b0d;margin-bottom:14px}
+.kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--c,#6d28d9)}
+.kpi small{color:var(--mut);font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:11px}.kpi b{font-size:29px;display:block;margin:7px 0 3px;letter-spacing:-.02em}.kpi span{color:var(--mut);font-size:13px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:4px 0 13px}.sec h3{font-size:19px}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #f1f5f9;vertical-align:top}
+.tw{overflow:auto}.tag{display:inline-block;padding:4px 9px;border-radius:99px;font-size:12px;font-weight:750;background:#eef2ff;color:#4338ca;white-space:nowrap}
+.tag.g{background:#ecfdf5;color:#047857}.tag.a{background:#fffbeb;color:#b45309}.tag.r{background:#fef2f2;color:#b91c1c}.tag.p{background:#fdf2f8;color:#be185d}.tag.c{background:#ecfeff;color:#0e7490}
+.bar{height:10px;background:#e2e8f0;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--violet),var(--pink))}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.mut{color:var(--mut);font-size:13px;line-height:1.5}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:12px;background:#fff}label{font-size:13px;font-weight:700;color:#475569;display:block;margin:12px 0 5px}
+.search{max-width:340px}.chips{display:flex;gap:8px;overflow:auto;padding-bottom:4px}.chip{white-space:nowrap;padding:8px 13px;border-radius:99px;background:#fff;border:1px solid var(--line);font-weight:700;color:#475569}.chip.on{background:var(--navy);color:#fff}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px;overflow:auto;padding-bottom:6px}.col{background:#e8ecf8;border-radius:17px;padding:12px;min-height:180px}.col h4{margin-bottom:10px}
+.deal{background:#fff;border-radius:14px;padding:13px;margin-bottom:10px;box-shadow:0 5px 16px #1e293b12}.deal b{display:block;margin-bottom:4px}
+.tile{display:flex;gap:13px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px}.tile:hover{box-shadow:0 12px 28px #1e293b16;transform:translateY(-1px)}
+.tile .ic{width:46px;height:46px;flex-basis:46px;font-size:22px;border-radius:14px}.tile b{display:block}.tile span{color:var(--mut);font-size:13px;line-height:1.45}
+.modal{position:fixed;inset:0;background:#0f172acc;display:grid;place-items:center;padding:16px;z-index:50}.mbox{background:#fff;width:min(560px,100%);max-height:92dvh;overflow:auto;border-radius:22px;padding:24px}
+.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:14px;z-index:80;box-shadow:0 16px 40px #0006;max-width:92vw;text-align:center}
+.bnav{display:none}.tour{position:fixed;inset:auto 16px 92px auto;width:min(380px,calc(100vw - 32px));background:#111827;color:#fff;border-radius:20px;padding:20px;z-index:70;box-shadow:0 24px 60px #0008}.tour p{color:#cbd5e1;line-height:1.55;margin:8px 0 14px}
+.chk{display:flex;gap:10px;align-items:center;background:#f8fafc;border:1px solid var(--line);border-radius:13px;padding:11px}.chk input{width:20px;height:20px;accent-color:var(--violet)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{background:#f8fafc;border:1px solid var(--line);border-radius:13px;min-height:92px;padding:9px;font-size:12px}.day b{display:block;margin-bottom:5px}.post{background:#ede9fe;color:#5b21b6;border-radius:8px;padding:4px 6px;margin:4px 0;line-height:1.35}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:860px){.app{grid-template-columns:1fr}.side{display:none}.main{padding:17px 14px 100px}.roles{grid-template-columns:1fr}.lcard{padding:24px}
+.bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));background:#101736f2;backdrop-filter:blur(12px);border-radius:20px;padding:8px;z-index:40;box-shadow:0 18px 45px #0007}
+.bnav button{background:transparent;color:#cbd5e1;border-radius:14px;padding:8px 2px;font-size:11px;font-weight:750}.bnav button.on{background:linear-gradient(135deg,var(--violet),#2563eb);color:#fff}.bnav i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}}
+@media(max-width:560px){.grid,.grid2,.grid3{grid-template-columns:1fr}.grid.keep2{grid-template-columns:1fr 1fr}.cal{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:24px}}
+@media print{body>*{display:none}}
+</style></head><body><div id="root"></div>
+<script>
+const $=s=>document.querySelector(s),fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const MODS=[
+['dashboard','Dashboard','Main','🏠','#6d28d9','Revenue, profit, campaigns at a glance'],
+['clients','Clients','Sales','🤝','#2563eb','Retainers, services and client health'],
+['leads','Leads / CRM','Sales','🎯','#ec4899','Pipeline from enquiry to won'],
+['campaigns','Campaigns','Marketing','📣','#f59e0b','Meta, Google, WhatsApp, Instagram ads'],
+['content','Content Calendar','Marketing','🗓️','#06b6d4','Posts planned and scheduled (demo)'],
+['enquiries','Enquiries','Marketing','💬','#059669','WhatsApp + Instagram automation demo'],
+['invoices','Invoices & Bills','Business','🧾','#d97706','GST invoices, PDF, WhatsApp, thermal'],
+['finance','Profit & Expenses','Business','📈','#16a34a','Revenue, expenses and profit separately'],
+['tasks','Team & Tasks','Team','✅','#7c3aed','Assign work and track deadlines'],
+['reports','Reports','Business','📊','#0ea5e9','Channel, client and ROAS reports'],
+['team','Team & Permissions','Team','🎛️','#334155','Owner checkbox control board'],
+['more','More','Main','☰','#475569','All modules grouped']];
+const seed=()=>({
+clients:[['Arab Times','Watches / E-commerce','Chennai','Meta + Instagram',45000,'Active','Good'],['Silver Lady','Boutique Retail','Coimbatore','Instagram + Website',60000,'Active','Good'],['Temple City Veg','Restaurant','Madurai','Google + WhatsApp',35000,'Active','Watch'],['GreenNest Farms','Poultry / B2B','Namakkal','Google Search',30000,'Active','Good'],['Platez Hotel','Hotel & Restaurant','Nagercoil','Meta + Google',40000,'Onboarding','New'],['Quantum HRMS','SaaS','Bengaluru','LinkedIn + Google',75000,'Active','Good']].map((a,i)=>({id:i+1,name:a[0],industry:a[1],city:a[2],services:a[3],retainer:a[4],status:a[5],health:a[6],phone:'+91 98'+(400+i*137)+' '+(10000+i*111)})),
+leads:[['Meera Jewels','Instagram DM',50000,'New','Priya'],['FitFuel Gyms','Meta Lead Ad',40000,'Contacted','Arun'],['Casa Interiors','WhatsApp',65000,'Proposal','Priya'],['BrightSmile Dental','Google Search',35000,'Meeting','Karthik'],['UrbanNest Realty','Referral',90000,'Negotiation','Arun'],['Spice Route Foods','Instagram DM',45000,'Won','Priya'],['EduSpark Academy','Meta Lead Ad',30000,'Contacted','Karthik']].map((a,i)=>({id:i+1,name:a[0],source:a[1],value:a[2],stage:a[3],owner:a[4],follow:'2026-12-'+(28+i)})),
+campaigns:[['Silver Lady','Meta Ads','Festive Lehenga Sale',60000,48200,214000,6420,318,196000],['Arab Times','Instagram','Watch Collector Reels',40000,36400,168000,5980,402,154000],['Quantum HRMS','Google Ads','HRMS Search — India',90000,71300,38200,2140,96,286000],['Temple City Veg','WhatsApp','Weekend Family Offer',15000,11200,9800,1260,188,68400],['GreenNest Farms','Google Ads','Broiler B2B Leads',25000,19800,12600,640,57,72000],['Platez Hotel','Meta Ads','Multi-cuisine Launch',50000,22100,94000,3120,143,88000]].map((a,i)=>({id:i+1,client:a[0],channel:a[1],name:a[2],budget:a[3],spend:a[4],impr:a[5],clicks:a[6],conv:a[7],revenue:a[8],status:i==5?'Learning':'Live'})),
+posts:[['Silver Lady','Instagram Reel','Lehenga styling — 3 looks','2026-12-28 19:00','Scheduled'],['Arab Times','Instagram Reel','Normal people vs watch people','2026-12-28 19:00','Scheduled'],['Temple City Veg','WhatsApp Broadcast','Weekend family combo','2026-12-29 11:00','Draft'],['Quantum HRMS','LinkedIn','PF/ESIC payroll tips','2026-12-29 10:00','Approved'],['Platez Hotel','Instagram Post','Chinese + Arabian platter','2026-12-30 13:00','Scheduled'],['GreenNest Farms','Google Post','Farm-fresh supply update','2026-12-30 09:00','Draft']].map((a,i)=>({id:i+1,client:a[0],platform:a[1],title:a[2],when:a[3],status:a[4]})),
+enquiries:[['WhatsApp','Meera Jewels','Hi, monthly Instagram + ads package price?','New','Price enquiry — owner alert (demo)'],['Instagram','FitFuel Gyms','Need leads for new branch opening','Replied','Auto greeting + qualify (demo)'],['WhatsApp','Casa Interiors','Share portfolio and past results','New','Portfolio auto-send (demo)'],['Instagram','BrightSmile Dental','Google ads for implants possible?','Replied','Booked discovery call (demo)']].map((a,i)=>({id:i+1,channel:a[0],name:a[1],msg:a[2],status:a[3],auto:a[4]})),
+invoices:[['Silver Lady',60000,'Paid','2026-12-05'],['Quantum HRMS',75000,'Paid','2026-12-08'],['Arab Times',45000,'Paid','2026-12-10'],['Temple City Veg',35000,'Pending','2026-12-18'],['GreenNest Farms',30000,'Paid','2026-12-12'],['Platez Hotel',40000,'Pending','2026-12-22']].map((a,i)=>({id:i+1,no:'Z3-2026-'+String(101+i),client:a[0],amount:a[1],status:a[2],date:a[3],service:'Digital marketing retainer'})),
+expenses:[['Team salaries',118000,'People'],['Ad tools & software',18400,'Tools'],['Office rent',25000,'Office'],['Freelance designers',32000,'Creative'],['Travel & client meetings',9600,'Operations'],['Internet & phones',5400,'Office']].map((a,i)=>({id:i+1,name:a[0],amount:a[1],cat:a[2]})),
+tasks:[['Silver Lady festive creative set','Designer — Divya','2026-12-28','In progress','High'],['Quantum Google Ads keywords review','Ads — Arun','2026-12-28','To do','High'],['Arab Times reel captions','Content — Priya','2026-12-29','In progress','Medium'],['Platez launch content calendar','Manager — Karthik','2026-12-30','To do','Medium'],['Monthly client reports','Manager — Karthik','2027-01-02','To do','High']].map((a,i)=>({id:i+1,title:a[0],owner:a[1],due:a[2],status:a[3],priority:a[4]})),
+users:[
+{id:1,name:'Owner',role:'Owner',perms:MODS.map(m=>m[0])},
+{id:2,name:'Karthik',role:'Manager',perms:['dashboard','clients','leads','campaigns','content','enquiries','invoices','tasks','reports','more']},
+{id:3,name:'Priya',role:'Staff',perms:['dashboard','leads','content','enquiries','tasks','more']},
+{id:4,name:'Arun',role:'Staff',perms:['dashboard','campaigns','reports','tasks','more']}]
+});
+let DB;try{DB=JSON.parse(localStorage.getItem('z3agency_v1'))||seed()}catch(e){DB=seed()}
+let user=null,view='dashboard',filter='All',query='',tourStep=-1;
+const save=()=>localStorage.setItem('z3agency_v1',JSON.stringify(DB));
+const can=id=>user&&(user.role=='Owner'||user.perms.includes(id));
+const toast=m=>{let t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2800)};
+const rev=()=>DB.invoices.filter(i=>i.status=='Paid').reduce((s,i)=>s+i.amount,0);
+const exp=()=>DB.expenses.reduce((s,i)=>s+i.amount,0);
+const spend=()=>DB.campaigns.reduce((s,c)=>s+c.spend,0),campRev=()=>DB.campaigns.reduce((s,c)=>s+c.revenue,0);
+function login(u){user=DB.users.find(x=>x.id==u);view='dashboard';render();if(!localStorage.getItem('z3agency_toured')){localStorage.setItem('z3agency_toured','1');setTimeout(startTour,400)}}
+function logout(){user=null;render()}
+function go(v){if(!can(v)){toast('This module is not enabled for your role');return}view=v;filter='All';query='';render();scrollTo(0,0)}
+</script>
+<script>
+function navHTML(){let g='';return MODS.filter(m=>can(m[0])).map(m=>{let h=m[2]!=g?`<div class="grp">${g=m[2]}</div>`:'';return h+`<button class="nav ${view==m[0]?'on':''}" onclick="go('${m[0]}')"><span class="ic" style="background:${m[4]}">${m[3]}</span>${m[1]}</button>`}).join('')}
+function shell(inner){const m=MODS.find(x=>x[0]==view);
+$('#root').innerHTML=`<div class="app"><aside class="side"><div class="logo"><div class="mark">Z3</div><div><h2>Z3 Digital Agency</h2><small>Agency OS · Demo</small></div></div>${navHTML()}
+<div class="grp">Session</div><button class="nav" onclick="startTour()"><span class="ic" style="background:#f59e0b">🧭</span>Guided tour</button>
+<button class="nav" onclick="logout()"><span class="ic" style="background:#dc2626">↩</span>Logout (${esc(user.name)})</button></aside>
+<main class="main"><div class="top"><div><h1>${m[1]}</h1><div class="sub">${m[5]} · <span class="tag a">Demo · fictional sample data</span></div></div>
+<div class="row"><button class="btn2" onclick="startTour()">🧭 Guided tour</button><button class="btn" onclick="quickAdd()">+ Add</button></div></div>${inner}</main></div>
+<nav class="bnav">${[['dashboard','🏠','Home'],['clients','🤝','Clients'],['campaigns','📣','Ads'],['leads','🎯','Leads'],['more','☰','More']].filter(x=>can(x[0])).map(x=>`<button class="${view==x[0]?'on':''}" onclick="go('${x[0]}')"><i>${x[1]}</i>${x[2]}</button>`).join('')}</nav><div id="ov"></div>`}
+function kpi(label,val,sub,c){return `<div class="card kpi" style="--c:${c}"><small>${label}</small><b>${val}</b><span>${sub}</span></div>`}
+function table(head,rows){return `<div class="tw"><table><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td colspan="9" class="mut">No records yet.</td></tr>'}</tbody></table></div>`}
+function tools(ph){return `<div class="row" style="margin-bottom:13px"><input class="search" placeholder="${ph}" value="${esc(query)}" oninput="query=this.value;render(true)"></div>`}
+const match=o=>JSON.stringify(o).toLowerCase().includes(query.toLowerCase());
+function vDashboard(){const roas=(campRev()/spend()).toFixed(2);
+return `<section class="hero"><span class="pill">DEMO · SAMPLE DATA</span><h2 style="margin-top:10px">Welcome back, ${esc(user.name)} 👋</h2><p>Clients, leads, Meta/Google/WhatsApp/Instagram campaigns, content, invoices and team — one agency command centre. WhatsApp/Instagram automation is demo-only.</p></section>
+<div class="grid keep2">${kpi('Revenue collected',fmt(rev()),DB.invoices.filter(i=>i.status=='Paid').length+' paid invoices','#059669')}
+${kpi('Expenses',fmt(exp()),'Shown separately below','#dc2626')}${kpi('Profit',fmt(rev()-exp()),'Revenue − expenses','#6d28d9')}
+${kpi('Ad spend / ROAS',fmt(spend()),roas+'x return on ad spend','#f59e0b')}</div>
+<div class="grid2"><div class="card"><div class="sec"><h3>💰 Profit & expenses — separate</h3><button class="btnS" onclick="go('finance')">Open</button></div>
+<p class="mut">Revenue</p><b style="font-size:22px">${fmt(rev())}</b><div class="bar" style="margin:8px 0 14px"><i style="width:100%"></i></div>
+<p class="mut">Expenses</p><b style="font-size:22px">${fmt(exp())}</b><div class="bar" style="margin:8px 0 14px"><i style="width:${exp()/rev()*100}%"></i></div>
+<p class="mut">Profit</p><b style="font-size:22px;color:var(--green)">${fmt(rev()-exp())}</b></div>
+<div class="card"><div class="sec"><h3>📣 Top campaigns by ROAS</h3><button class="btnS" onclick="go('campaigns')">All campaigns</button></div>
+${[...DB.campaigns].sort((a,b)=>b.revenue/b.spend-a.revenue/a.spend).slice(0,4).map(c=>`<div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid #f1f5f9"><div><b>${esc(c.client)}</b><div class="mut">${esc(c.channel)} · ${esc(c.name)}</div></div><span class="tag g">${(c.revenue/c.spend).toFixed(1)}x ROAS</span></div>`).join('')}</div></div>
+<div class="grid3"><div class="card"><div class="sec"><h3>🎯 Pipeline</h3><button class="btnS" onclick="go('leads')">Open</button></div><b style="font-size:26px">${fmt(DB.leads.filter(l=>l.stage!='Won').reduce((s,l)=>s+l.value,0))}</b><p class="mut">${DB.leads.length} leads in CRM pipeline</p></div>
+<div class="card"><div class="sec"><h3>💬 New enquiries</h3><button class="btnS" onclick="go('enquiries')">Inbox</button></div><b style="font-size:26px">${DB.enquiries.filter(e=>e.status=='New').length}</b><p class="mut">WhatsApp + Instagram (demo automation)</p></div>
+<div class="card"><div class="sec"><h3>✅ Tasks due</h3><button class="btnS" onclick="go('tasks')">Team</button></div><b style="font-size:26px">${DB.tasks.filter(t=>t.status!='Done').length}</b><p class="mut">Open tasks across the team</p></div></div>`}
+function vClients(){return `<div class="card"><div class="sec"><h3>Client accounts</h3><button class="btn" onclick="addForm('client')">+ Add client</button></div>${tools('Search client, industry, city…')}
+${table(['Client','Industry / City','Services','Retainer/mo','Status','Health',''],DB.clients.filter(match).map(c=>`<tr><td><b>${esc(c.name)}</b><div class="mut">${esc(c.phone)}</div></td><td>${esc(c.industry)}<div class="mut">${esc(c.city)}</div></td><td>${esc(c.services)}</td><td><b>${fmt(c.retainer)}</b></td><td><span class="tag ${c.status=='Active'?'g':'a'}">${c.status}</span></td><td><span class="tag ${c.health=='Good'?'g':c.health=='Watch'?'a':'c'}">${c.health}</span></td><td><button class="btnS" onclick="clientInvoice(${c.id})">Invoice</button> <button class="btnS red" onclick="del('clients',${c.id})">Delete</button></td></tr>`).join(''))}</div>`}
+function vLeads(){const stages=['New','Contacted','Meeting','Proposal','Negotiation','Won'];
+return `<div class="sec"><h3>CRM pipeline · ${fmt(DB.leads.reduce((s,l)=>s+l.value,0))} total value</h3><button class="btn" onclick="addForm('lead')">+ Add lead</button></div>
+<div class="pipe">${stages.map(st=>`<div class="col"><h4>${st} <span class="tag">${DB.leads.filter(l=>l.stage==st).length}</span></h4>${DB.leads.filter(l=>l.stage==st).map(l=>`<div class="deal"><b>${esc(l.name)}</b><span class="tag p">${esc(l.source)}</span><p class="mut" style="margin:7px 0">${fmt(l.value)}/mo · ${esc(l.owner)}<br>Follow-up ${l.follow}</p>${st!='Won'?`<button class="btnS grn" onclick="advanceLead(${l.id})">Move →</button>`:''} <button class="btnS" onclick="convertLead(${l.id})">Convert</button></div>`).join('')||'<p class="mut">Empty</p>'}</div>`).join('')}</div>`}
+function vCampaigns(){const ch=['All','Meta Ads','Google Ads','WhatsApp','Instagram'];
+return `<div class="chips" style="margin-bottom:13px">${ch.map(c=>`<button class="chip ${filter==c?'on':''}" onclick="filter='${c}';render()">${c}</button>`).join('')}<button class="btn" style="margin-left:auto" onclick="addForm('campaign')">+ Campaign</button></div>
+<div class="grid keep2">${kpi('Total ad spend',fmt(spend()),'All channels','#f59e0b')}${kpi('Revenue attributed',fmt(campRev()),'Sample attribution','#059669')}${kpi('Blended ROAS',(campRev()/spend()).toFixed(2)+'x','Revenue ÷ spend','#6d28d9')}${kpi('Conversions',DB.campaigns.reduce((s,c)=>s+c.conv,0).toLocaleString('en-IN'),'Leads + orders','#ec4899')}</div>
+<div class="card">${table(['Campaign','Budget / Spend','Reach','Clicks · CTR','Conv.','ROAS','Status',''],DB.campaigns.filter(c=>filter=='All'||c.channel==filter).map(c=>`<tr><td><b>${esc(c.client)}</b><div class="mut">${esc(c.channel)} · ${esc(c.name)}</div></td><td>${fmt(c.budget)}<div class="bar" style="margin-top:6px"><i style="width:${Math.min(100,c.spend/c.budget*100)}%"></i></div><span class="mut">${fmt(c.spend)} spent</span></td><td>${c.impr.toLocaleString('en-IN')}</td><td>${c.clicks.toLocaleString('en-IN')}<div class="mut">${(c.clicks/c.impr*100).toFixed(1)}% CTR · ${fmt(c.spend/c.clicks)}/click</div></td><td><b>${c.conv}</b><div class="mut">${fmt(c.spend/c.conv)}/conv</div></td><td><span class="tag g">${(c.revenue/c.spend).toFixed(1)}x</span></td><td><span class="tag ${c.status=='Live'?'g':'a'}">${c.status}</span></td><td><button class="btnS" onclick="toggleCamp(${c.id})">${c.status=='Live'?'Pause':'Resume'}</button></td></tr>`).join(''))}</div>`}
+function vContent(){const days=['28 Dec','29 Dec','30 Dec','31 Dec','1 Jan','2 Jan','3 Jan'];
+return `<div class="sec"><h3>Content calendar — scheduling demo</h3><button class="btn" onclick="addForm('post')">+ Schedule post</button></div>
+<div class="card"><div class="cal">${days.map((d,i)=>`<div class="day"><b>${d}</b>${DB.posts.filter(p=>p.when.slice(8,10)==String(28+i)||(i>3&&p.when.slice(8,10)=='0'+(i-3))).map(p=>`<div class="post">${esc(p.client)}<br>${esc(p.title)}</div>`).join('')||'<span class="mut">No posts</span>'}</div>`).join('')}</div></div>
+<div class="card">${table(['Client','Platform','Content','When','Status',''],DB.posts.map(p=>`<tr><td><b>${esc(p.client)}</b></td><td><span class="tag p">${esc(p.platform)}</span></td><td>${esc(p.title)}</td><td>${p.when}</td><td><span class="tag ${p.status=='Scheduled'?'g':p.status=='Approved'?'c':'a'}">${p.status}</span></td><td><button class="btnS grn" onclick="cyclePost(${p.id})">Advance</button> <button class="btnS red" onclick="del('posts',${p.id})">Delete</button></td></tr>`).join(''))}<p class="mut">Demo only — posts are not actually published to social accounts.</p></div>`}
+function vEnquiries(){return `<div class="hero"><h2>WhatsApp + Instagram enquiry automation</h2><p>Demo model only: auto-greeting, qualify, portfolio send and price-enquiry alert to owner. No real messages are sent.</p></div>
+<div class="grid2">${DB.enquiries.map(e=>`<div class="card"><div class="row" style="justify-content:space-between"><b>${esc(e.name)}</b><span class="tag ${e.channel=='WhatsApp'?'g':'p'}">${e.channel}</span></div><p style="margin:11px 0">“${esc(e.msg)}”</p><p class="mut">🤖 ${esc(e.auto)}</p><div class="row" style="margin-top:13px"><span class="tag ${e.status=='New'?'a':'g'}">${e.status}</span><button class="btnS" onclick="replyEnq(${e.id})">Auto-reply (demo)</button><button class="btnS grn" onclick="enqToLead(${e.id})">Convert to lead</button></div></div>`).join('')}</div>`}
+function vInvoices(){return `<div class="card"><div class="sec"><h3>GST invoices</h3><button class="btn" onclick="addForm('invoice')">+ New invoice</button></div>
+${table(['Invoice','Client','Service','Amount (GST incl.)','Date','Status','Send / Print'],DB.invoices.map(i=>`<tr><td><b>${i.no}</b></td><td>${esc(i.client)}</td><td>${esc(i.service)}</td><td><b>${fmt(i.amount)}</b><div class="mut">CGST+SGST 9%+9% incl.</div></td><td>${i.date}</td><td><span class="tag ${i.status=='Paid'?'g':'a'}">${i.status}</span></td><td><div class="row"><button class="btnS" onclick="invoicePDF(${i.id})">PDF</button><button class="btnS grn" onclick="invoiceWA(${i.id})">WhatsApp text</button><button class="btnS" onclick="invoiceThermal(${i.id})">🖨 Thermal</button>${i.status!='Paid'?`<button class="btnS grn" onclick="markPaid(${i.id})">Mark paid</button>`:''}</div></td></tr>`).join(''))}</div>`}
+function vFinance(){return `<div class="grid keep2">${kpi('Revenue collected',fmt(rev()),'Paid invoices only','#059669')}${kpi('Pending receivables',fmt(DB.invoices.filter(i=>i.status!='Paid').reduce((s,i)=>s+i.amount,0)),'Unpaid invoices','#d97706')}${kpi('Expenses',fmt(exp()),'Separate from profit','#dc2626')}${kpi('Profit',fmt(rev()-exp()),((rev()-exp())/rev()*100).toFixed(0)+'% margin','#6d28d9')}</div>
+<div class="grid2"><div class="card"><div class="sec"><h3>Expenses</h3><button class="btn" onclick="addForm('expense')">+ Expense</button></div>
+${table(['Expense','Category','Amount',''],DB.expenses.map(e=>`<tr><td><b>${esc(e.name)}</b></td><td><span class="tag">${esc(e.cat)}</span></td><td>${fmt(e.amount)}</td><td><button class="btnS red" onclick="del('expenses',${e.id})">Delete</button></td></tr>`).join(''))}</div>
+<div class="card"><h3 style="margin-bottom:13px">Client-wise retainer revenue</h3>${DB.clients.map(c=>`<div style="margin-bottom:13px"><div class="row" style="justify-content:space-between"><b>${esc(c.name)}</b><span>${fmt(c.retainer)}</span></div><div class="bar" style="margin-top:6px"><i style="width:${c.retainer/750}%"></i></div></div>`).join('')}</div></div>`}
+function vTasks(){return `<div class="card"><div class="sec"><h3>Team tasks</h3><button class="btn" onclick="addForm('task')">+ Add task</button></div>
+${table(['Task','Owner','Due','Priority','Status',''],DB.tasks.map(t=>`<tr><td><b>${esc(t.title)}</b></td><td>${esc(t.owner)}</td><td>${t.due}</td><td><span class="tag ${t.priority=='High'?'r':'a'}">${t.priority}</span></td><td><span class="tag ${t.status=='Done'?'g':t.status=='In progress'?'c':'a'}">${t.status}</span></td><td><button class="btnS grn" onclick="cycleTask(${t.id})">Advance</button> <button class="btnS red" onclick="del('tasks',${t.id})">Delete</button></td></tr>`).join(''))}</div>`}
+function vReports(){const chs=[...new Set(DB.campaigns.map(c=>c.channel))];
+return `<div class="grid2"><div class="card"><div class="sec"><h3>Channel performance</h3><button class="btnS" onclick="exportCSV()">Export CSV</button></div>
+${chs.map(ch=>{const cs=DB.campaigns.filter(c=>c.channel==ch),s=cs.reduce((a,c)=>a+c.spend,0),r=cs.reduce((a,c)=>a+c.revenue,0);return `<div style="margin-bottom:15px"><div class="row" style="justify-content:space-between"><b>${ch}</b><span class="tag g">${(r/s).toFixed(1)}x ROAS</span></div><div class="bar" style="margin:7px 0"><i style="width:${s/spend()*100}%"></i></div><span class="mut">Spend ${fmt(s)} · Revenue ${fmt(r)} · ${cs.reduce((a,c)=>a+c.conv,0)} conversions</span></div>`}).join('')}</div>
+<div class="card"><h3 style="margin-bottom:13px">Client report summary</h3>${table(['Client','Spend','Revenue','ROAS'],DB.campaigns.map(c=>`<tr><td><b>${esc(c.client)}</b><div class="mut">${esc(c.channel)}</div></td><td>${fmt(c.spend)}</td><td>${fmt(c.revenue)}</td><td><span class="tag g">${(c.revenue/c.spend).toFixed(1)}x</span></td></tr>`).join(''))}
+<button class="btn" style="margin-top:14px" onclick="toast('Demo: white-label client report would be sent on WhatsApp/email')">Send client reports (demo)</button></div></div>`}
+function vTeam(){if(user.role!='Owner')return `<div class="card"><h3>Team</h3><p class="mut" style="margin:10px 0">Only the Owner can change permissions.</p>${DB.users.map(u=>`<p style="padding:8px 0;border-bottom:1px solid #f1f5f9"><b>${esc(u.name)}</b> · ${u.role}</p>`).join('')}</div>`;
+return `<div class="hero"><h2>🎛️ Permission control board</h2><p>Tick what each user can see. Unticked modules disappear immediately from their menu, dashboard and tour. Preview as that user to check.</p></div>
+${DB.users.filter(u=>u.role!='Owner').map(u=>`<div class="card"><div class="sec"><h3>${esc(u.name)} <span class="tag">${u.role}</span></h3><div class="row"><button class="btnS" onclick="allPerms(${u.id},true)">Tick all</button><button class="btnS" onclick="allPerms(${u.id},false)">Untick all</button><button class="btnS grn" onclick="previewUser(${u.id})">👀 Preview as ${esc(u.name)}</button></div></div>
+<div class="grid3">${MODS.filter(m=>m[0]!='more').map(m=>`<label class="chk" style="margin:0"><input type="checkbox" ${u.perms.includes(m[0])?'checked':''} onchange="togglePerm(${u.id},'${m[0]}',this.checked)"><span class="ic" style="background:${m[4]}">${m[3]}</span>${m[1]}</label>`).join('')}</div></div>`).join('')}
+<div class="card"><button class="btn" onclick="addForm('user')">+ Add user</button> <button class="btn2" onclick="resetDemo()">Reset demo data</button></div>`}
+function vMore(){const groups=[...new Set(MODS.map(m=>m[2]))];
+return groups.map(g=>`<div class="sec" style="margin-top:8px"><h3>${g}</h3></div><div class="grid3">${MODS.filter(m=>m[2]==g&&m[0]!='more'&&can(m[0])).map(m=>`<button class="tile" onclick="go('${m[0]}')"><span class="ic" style="background:${m[4]}">${m[3]}</span><span><b>${m[1]}</b><span>${m[5]}</span></span></button>`).join('')}</div>`).join('')+
+`<div class="card" style="margin-top:14px"><div class="row"><button class="btn2" onclick="startTour()">🧭 Guided tour</button><button class="btn2" onclick="resetDemo()">Reset demo data</button><button class="btn2" onclick="logout()">Logout</button></div></div>`}
+const VIEWS={dashboard:vDashboard,clients:vClients,leads:vLeads,campaigns:vCampaigns,content:vContent,enquiries:vEnquiries,invoices:vInvoices,finance:vFinance,tasks:vTasks,reports:vReports,team:vTeam,more:vMore};
+function render(keep){if(!user){$('#root').innerHTML=`<div class="login"><div class="lcard"><div class="logo"><div class="mark">Z3</div><div><b style="font-size:19px">Z3 Digital Agency</b><div style="color:#a5b4fc">Agency OS</div></div></div>
+<h1>Grow clients.<br>Run the agency.</h1><p>Clients, leads, Meta/Google/WhatsApp/Instagram campaigns, content calendar, GST invoices and team — in one place. <b style="color:#fbbf24">Demo with fictional sample data.</b></p>
+<div class="roles">
+<button class="role" onclick="login(1)"><span class="ric" style="background:#ede9fe">👑</span><b>Owner</b><span>Revenue, profit, expenses, every module + permission control board</span></button>
+<button class="role" onclick="login(2)"><span class="ric" style="background:#dbeafe">🧭</span><b>Manager</b><span>Clients, campaigns, content, invoices, team tasks</span></button>
+<button class="role" onclick="login(3)"><span class="ric" style="background:#fce7f3">✨</span><b>Staff</b><span>Leads, content, enquiries and own tasks</span></button></div>
+<span class="pill">Tap a role — no password needed</span></div></div>`;return}
+if(!can(view))view='dashboard';shell(VIEWS[view]());
+if(keep){const s=$('.search');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}}}
+</script>
+<script>
+const nid=a=>Math.max(0,...a.map(x=>x.id))+1;
+function del(k,id){DB[k]=DB[k].filter(x=>x.id!=id);save();render();toast('Deleted')}
+function advanceLead(id){const st=['New','Contacted','Meeting','Proposal','Negotiation','Won'],l=DB.leads.find(x=>x.id==id);l.stage=st[Math.min(5,st.indexOf(l.stage)+1)];save();render();toast(l.name+' → '+l.stage)}
+function convertLead(id){const l=DB.leads.find(x=>x.id==id);DB.clients.push({id:nid(DB.clients),name:l.name,industry:'New client',city:'—',services:l.source,retainer:l.value,status:'Onboarding',health:'New',phone:'—'});l.stage='Won';save();render();toast(l.name+' converted to client 🎉')}
+function toggleCamp(id){const c=DB.campaigns.find(x=>x.id==id);c.status=c.status=='Live'?'Paused':'Live';save();render();toast(c.name+' '+c.status.toLowerCase()+' (demo)')}
+function cyclePost(id){const p=DB.posts.find(x=>x.id==id);p.status=p.status=='Draft'?'Approved':p.status=='Approved'?'Scheduled':'Published (demo)';save();render();toast('Post → '+p.status)}
+function cycleTask(id){const t=DB.tasks.find(x=>x.id==id);t.status=t.status=='To do'?'In progress':'Done';save();render();toast('Task → '+t.status)}
+function replyEnq(id){const e=DB.enquiries.find(x=>x.id==id);e.status='Replied';save();render();toast('Demo auto-reply sent on '+e.channel)}
+function enqToLead(id){const e=DB.enquiries.find(x=>x.id==id);DB.leads.push({id:nid(DB.leads),name:e.name,source:e.channel,value:40000,stage:'New',owner:'Priya',follow:'2026-12-29'});e.status='Replied';save();render();toast(e.name+' added to CRM pipeline')}
+function markPaid(id){DB.invoices.find(x=>x.id==id).status='Paid';save();render();toast('Invoice marked paid')}
+function clientInvoice(id){const c=DB.clients.find(x=>x.id==id);DB.invoices.unshift({id:nid(DB.invoices),no:'Z3-2026-'+(100+nid(DB.invoices)),client:c.name,amount:c.retainer,status:'Pending',date:new Date().toISOString().slice(0,10),service:'Digital marketing retainer'});save();go('invoices');toast('Invoice created for '+c.name)}
+function togglePerm(uid,mod,on){const u=DB.users.find(x=>x.id==uid);u.perms=on?[...new Set([...u.perms,mod,'more'])]:u.perms.filter(p=>p!=mod);save();toast(mod+(on?' enabled':' hidden')+' for '+u.name)}
+function allPerms(uid,on){const u=DB.users.find(x=>x.id==uid);u.perms=on?MODS.map(m=>m[0]):['dashboard','more'];save();render()}
+function previewUser(uid){user=DB.users.find(x=>x.id==uid);view='dashboard';render();toast('Previewing as '+user.name+' — logout to return')}
+function resetDemo(){DB=seed();save();user=DB.users[0];view='dashboard';render();toast('Demo data reset')}
+function quickAdd(){const map={clients:'client',leads:'lead',campaigns:'campaign',content:'post',invoices:'invoice',finance:'expense',tasks:'task',team:'user'};addForm(map[view]||'lead')}
+const FORMS={
+client:[['name','Client name','text'],['industry','Industry','text'],['city','City','text'],['services','Services','text'],['retainer','Monthly retainer ₹','number']],
+lead:[['name','Business name','text'],['source','Source','text'],['value','Expected value ₹/mo','number'],['owner','Owner','text']],
+campaign:[['client','Client','text'],['channel','Channel (Meta Ads/Google Ads/WhatsApp/Instagram)','text'],['name','Campaign name','text'],['budget','Budget ₹','number']],
+post:[['client','Client','text'],['platform','Platform','text'],['title','Content title','text'],['when','When (YYYY-MM-DD HH:MM)','text']],
+invoice:[['client','Client','text'],['service','Service','text'],['amount','Amount ₹ (GST incl.)','number']],
+expense:[['name','Expense','text'],['cat','Category','text'],['amount','Amount ₹','number']],
+task:[['title','Task','text'],['owner','Owner','text'],['due','Due date','date']],
+user:[['name','User name','text'],['role','Role (Manager/Staff)','text']]};
+function addForm(kind){const f=FORMS[kind];$('#ov').innerHTML=`<div class="modal" onclick="if(event.target==this)this.remove()"><form class="mbox" onsubmit="submitForm(event,'${kind}')">
+<h3 style="font-size:21px">Add ${kind}</h3>${f.map(x=>`<label>${x[1]}</label><input name="${x[0]}" type="${x[2]}" required>`).join('')}
+<div class="row" style="margin-top:20px"><button class="btn" type="submit">Save</button><button class="btn2" type="button" onclick="document.querySelector('.modal').remove()">Cancel</button></div></form></div>`}
+function submitForm(e,kind){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));['retainer','value','budget','amount'].forEach(k=>{if(d[k])d[k]=+d[k]});
+if(kind=='client')DB.clients.unshift({id:nid(DB.clients),status:'Onboarding',health:'New',phone:'—',...d});
+if(kind=='lead')DB.leads.unshift({id:nid(DB.leads),stage:'New',follow:'2026-12-29',...d});
+if(kind=='campaign')DB.campaigns.unshift({id:nid(DB.campaigns),spend:0,impr:0,clicks:0,conv:0,revenue:0,status:'Learning',...d});
+if(kind=='post')DB.posts.unshift({id:nid(DB.posts),status:'Draft',...d});
+if(kind=='invoice')DB.invoices.unshift({id:nid(DB.invoices),no:'Z3-2026-'+(100+nid(DB.invoices)),status:'Pending',date:new Date().toISOString().slice(0,10),...d});
+if(kind=='expense')DB.expenses.unshift({id:nid(DB.expenses),...d});
+if(kind=='task')DB.tasks.unshift({id:nid(DB.tasks),status:'To do',priority:'Medium',...d});
+if(kind=='user')DB.users.push({id:nid(DB.users),perms:['dashboard','tasks','more'],...d});
+save();document.querySelector('.modal').remove();render();toast('Saved ✅')}
+function exportCSV(){const rows=[['Client','Channel','Spend','Revenue','ROAS'],...DB.campaigns.map(c=>[c.client,c.channel,c.spend,c.revenue,(c.revenue/c.spend).toFixed(2)])];
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'}));a.download='z3-agency-report.csv';a.click();toast('CSV exported')}
+const inv=id=>DB.invoices.find(x=>x.id==id);
+function invText(i){const base=i.amount/1.18,g=i.amount-base;return `*Z3 DIGITAL AGENCY*\nTax Invoice ${i.no} · ${i.date}\nGSTIN: 33XXXXX0000X1Z5 (demo)\n------------------------------\nClient: ${i.client}\nService: ${i.service}\nTaxable value: ${fmt(base)}\nCGST 9%: ${fmt(g/2)} · SGST 9%: ${fmt(g/2)}\n*TOTAL: ${fmt(i.amount)}*\nStatus: ${i.status}\n------------------------------\nThank you for growing with Z3!`}
+function invoiceWA(id){const t=invText(inv(id));navigator.clipboard?.writeText(t);window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');toast('WhatsApp text bill opened + copied')}
+function invoiceThermal(id){const i=inv(id),base=i.amount/1.18,g=i.amount-base,w=window.open('','_blank');
+w.document.write(`<html><head><title>${i.no}</title><style>@page{size:80mm auto;margin:4mm}body{font-family:monospace;width:72mm;margin:auto;text-align:center;font-size:13px}hr{border:0;border-top:1px dashed #000}.l{text-align:left}h2{margin:4px}</style></head><body>
+<h2>Z3 DIGITAL AGENCY</h2><div>Agency OS · Chennai (demo)<br>GSTIN 33XXXXX0000X1Z5</div><hr><div class="l">Invoice: ${i.no}<br>Date: ${i.date}<br>Client: ${esc(i.client)}<br>Service: ${esc(i.service)}</div><hr>
+<div class="l">Taxable: ${fmt(base)}<br>CGST 9%: ${fmt(g/2)}<br>SGST 9%: ${fmt(g/2)}</div><hr><h2>TOTAL ${fmt(i.amount)}</h2><div>Status: ${i.status}<br><br>[ QR placeholder ]<br>Thank you for growing with Z3!</div>
+<script>onload=()=>print()<\/script></body></html>`);w.document.close()}
+function invoicePDF(id){const i=inv(id),base=i.amount/1.18,g=i.amount-base;
+const lines=['Z3 DIGITAL AGENCY','TAX INVOICE  '+i.no+'   '+i.date,'GSTIN: 33XXXXX0000X1Z5 (demo)  |  Chennai','','Billed to: '+i.client,'Service: '+i.service,'','Taxable value: '+fmt(base),'CGST 9%: '+fmt(g/2),'SGST 9%: '+fmt(g/2),'TOTAL (GST included): '+fmt(i.amount),'Status: '+i.status,'','Thank you for growing with Z3 Digital Agency!'];
+const escP=s=>s.replace(/[()\\]/g,'').replace(/₹/g,'Rs.');
+let content='BT /F1 20 Tf 50 790 Td ('+escP(lines[0])+') Tj ET\n'+lines.slice(1).map((l,n)=>`BT /F1 ${n==9?15:12} Tf 50 ${752-n*24} Td (${escP(l)}) Tj ET`).join('\n');
+content+='\n0.43 0.16 0.85 rg 0 800 595 42 re f';
+const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids [3 0 R] /Count 1 >>','<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>',`<< /Length ${content.length} >>\nstream\n${content}\nendstream`,'<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
+let pdf='%PDF-1.4\n',off=[];objs.forEach((o,n)=>{off[n]=pdf.length;pdf+=`${n+1} 0 obj\n${o}\nendobj\n`});
+const x=pdf.length;pdf+=`xref\n0 6\n0000000000 65535 f \n`+off.map(o=>String(o).padStart(10,'0')+' 00000 n ').join('\n')+`\ntrailer << /Size 6 /Root 1 0 R >>\nstartxref\n${x}\n%%EOF`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'}));a.download=i.no+'.pdf';a.click();toast('Branded PDF invoice downloaded')}
+const TOUR=[['dashboard','🏠 Dashboard','Revenue, expenses and profit separately, plus ad spend and ROAS at a glance.'],
+['clients','🤝 Clients','Every client with retainer, services and health. Create an invoice in one tap.'],
+['leads','🎯 Leads / CRM','WhatsApp, Instagram and Meta leads in a pipeline — move, convert to client.'],
+['campaigns','📣 Campaigns','Meta, Google, WhatsApp and Instagram ads with spend pacing, CPL and ROAS.'],
+['content','🗓️ Content Calendar','Plan and schedule posts per client (demo scheduling).'],
+['enquiries','💬 Enquiries','WhatsApp + Instagram automation demo — auto-reply and convert to lead.'],
+['invoices','🧾 Invoices','GST invoice PDF, WhatsApp text bill and 80mm thermal print.'],
+['team','🎛️ Permissions','Owner ticks what each user can see — applies immediately.']];
+function startTour(){tourStep=0;showTour()}
+function showTour(){const steps=TOUR.filter(t=>can(t[0]));if(tourStep>=steps.length)return endTour();
+const s=steps[tourStep];view=s[0];render();
+const d=document.createElement('div');d.className='tour';d.innerHTML=`<small style="color:#a5b4fc;font-weight:800">GUIDED TOUR · ${tourStep+1}/${steps.length}</small><h3 style="margin-top:6px">${s[1]}</h3><p>${s[2]}</p>
+<div class="bar" style="background:#334155;margin-bottom:14px"><i style="width:${(tourStep+1)/steps.length*100}%"></i></div>
+<div class="row"><button class="btn2" onclick="endTour()">Skip</button>${tourStep?'<button class="btn2" onclick="tourStep--;showTour()">Back</button>':''}<button class="btn" onclick="tourStep++;showTour()">${tourStep==steps.length-1?'Finish':'Next →'}</button></div>`;
+document.body.append(d)}
+function endTour(){tourStep=-1;document.querySelector('.tour')?.remove()}
+render();
+</script></body></html>
