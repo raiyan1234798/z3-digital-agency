@@ -106,6 +106,44 @@ img,svg,video{max-width:100%;height:auto}.app{grid-template-columns:clamp(220px,
 .quote{font-size:15px;line-height:1.6}.stars{color:#f59e0b;letter-spacing:2px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:0 0 42px}
 .hero{position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-170px;background:#ffffff14;border:44px solid #ffffff0d;pointer-events:none}
 @media(max-width:640px){.cta,.cta2{flex:1 1 100%;text-align:center}.proof span{flex:1 1 42%;text-align:center}}
+/* Compact one-screen login: all roles visible, no scroll (phone/laptop/foldable) */
+.login{height:100dvh;min-height:0;padding:clamp(10px,2.5dvh,24px)}
+.lcard{width:min(880px,100%);max-height:100%;padding:clamp(16px,3dvh,30px) clamp(16px,3.5vw,34px);border-radius:24px}
+.lcard .mark{width:46px;height:46px;border-radius:14px;font-size:19px}
+.lcard h1{font-size:clamp(25px,4.2vw,40px);margin:clamp(10px,2dvh,18px) 0 6px}
+.lcard>p{font-size:14px;line-height:1.45;max-width:640px}
+.roles{grid-template-columns:repeat(3,1fr);gap:12px;margin:clamp(12px,2.4dvh,22px) 0 14px}
+.role{padding:16px;border-radius:18px}.role b{font-size:18px;margin:8px 0 3px}.role span{font-size:12.5px}
+.ric{width:40px;height:40px;border-radius:12px;font-size:20px}
+.login .proof{margin-top:0;flex-wrap:nowrap}.login .proof span{flex:1;text-align:center;padding:7px 6px;font-size:12px;white-space:nowrap}
+.lcard .pill{margin-left:auto;white-space:nowrap}
+@media(max-width:640px){
+ .login{padding:max(10px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+ .lcard{padding:18px 16px;border-radius:22px}
+ .lcard .logo{gap:10px}.lcard .mark{width:42px;height:42px}
+ .lcard h1{font-size:27px;margin:12px 0 5px}
+ .lcard>p{font-size:13.5px}
+ .roles{grid-template-columns:1fr;gap:10px;margin:14px 0 12px}
+ .role{display:grid;grid-template-columns:44px 1fr auto;column-gap:12px;align-items:center;padding:12px 14px;min-height:64px}
+ .role .ric{grid-column:1;grid-row:1/3;width:44px;height:44px}
+ .role b{grid-column:2;grid-row:1;margin:0;font-size:17px}
+ .role>span:last-child{grid-column:2;grid-row:2;font-size:12.5px}
+ .role:after{content:"→";grid-column:3;grid-row:1/3;font-size:20px;font-weight:800;color:#6d28d9}
+ .login .proof span{font-size:10.5px;padding:6px 2px;border-radius:12px}
+ .login .proof b{display:block;font-size:13px}
+}
+@media(max-width:380px){.lcard .pill{display:none}.lcard h1{font-size:24px}.role{min-height:60px;padding:10px 12px}}
+@media(max-height:640px){.login .proof{display:none}.lcard h1{margin:8px 0 4px}.roles{margin:10px 0 0}}
+@media(orientation:landscape) and (max-height:520px){
+ .login{place-items:center;overflow:hidden;padding:10px}
+ .lcard{padding:14px 20px}.lcard>p,.login .proof{display:none}
+ .lcard h1{font-size:24px;margin:8px 0 0}
+ .roles{grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+ .role{display:block;padding:12px;min-height:0}.role:after{content:none}
+ .role .ric{width:36px;height:36px}.role b{margin:6px 0 2px;font-size:16px}
+}
+@media(horizontal-viewport-segments:2){.login{place-items:center start;padding-left:14px}.lcard{width:calc(env(viewport-segment-width 0 0,50vw) - 28px)}}
+@media(vertical-viewport-segments:2){.login{place-items:start center;padding-top:14px}.lcard{max-height:calc(env(viewport-segment-height 0 0,50dvh) - 28px)}}
 </style></head><body><div id="root"></div>
 <script>
 const $=s=>document.querySelector(s),fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -216,13 +254,13 @@ function vMore(){const groups=[...new Set(MODS.map(m=>m[2]))];
 return groups.map(g=>`<div class="sec" style="margin-top:8px"><h3>${g}</h3></div><div class="grid3">${MODS.filter(m=>m[2]==g&&m[0]!='more'&&can(m[0])).map(m=>`<button class="tile" onclick="go('${m[0]}')"><span class="ic" style="background:${m[4]}">${m[3]}</span><span><b>${m[1]}</b><span>${m[5]}</span></span></button>`).join('')}</div>`).join('')+
 `<div class="card" style="margin-top:14px"><div class="row"><button class="btn2" onclick="startTour()">🧭 Guided tour</button><button class="btn2" onclick="resetDemo()">Reset demo data</button><button class="btn2" onclick="logout()">Logout</button></div></div>`}
 const VIEWS={dashboard:vDashboard,clients:vClients,leads:vLeads,campaigns:vCampaigns,content:vContent,enquiries:vEnquiries,invoices:vInvoices,finance:vFinance,tasks:vTasks,reports:vReports,team:vTeam,more:vMore};
-function render(keep){if(!user){$('#root').innerHTML=`<div class="login"><div class="lcard"><div class="logo"><div class="mark">Z3</div><div><b style="font-size:19px">Z3 Digital Agency</b><div style="color:#a5b4fc">Agency OS</div></div></div>
-<h1>Grow clients.<br>Run the agency.</h1><p>Clients, leads, Meta/Google/WhatsApp/Instagram campaigns, content calendar, GST invoices and team — in one place. <b style="color:#fbbf24">Demo with fictional sample data.</b></p>
+function render(keep){if(!user){$('#root').innerHTML=`<div class="login"><div class="lcard"><div class="logo"><div class="mark">Z3</div><div><b style="font-size:18px">Z3 Digital Agency</b><div style="color:#a5b4fc;font-size:13px">Agency OS</div></div><span class="pill">Tap a role · no password</span></div>
+<h1>Grow clients. Run the agency.</h1><p>Clients, leads, campaigns, content, GST invoices &amp; team — one place. <b style="color:#fbbf24">Demo · sample data.</b></p>
 <div class="roles">
-<button class="role" onclick="login(1)"><span class="ric" style="background:#ede9fe">👑</span><b>Owner</b><span>Revenue, profit, expenses, every module + permission control board</span></button>
-<button class="role" onclick="login(2)"><span class="ric" style="background:#dbeafe">🧭</span><b>Manager</b><span>Clients, campaigns, content, invoices, team tasks</span></button>
-<button class="role" onclick="login(3)"><span class="ric" style="background:#fce7f3">✨</span><b>Staff</b><span>Leads, content, enquiries and own tasks</span></button></div>
-<div class="proof"><span><b>4.9★</b> client rating (sample)</span><span><b>120+</b> campaigns managed</span><span><b>3.4x</b> avg. ROAS</span><span><b>₹1.2Cr+</b> ad spend handled</span></div><p style="margin-top:16px"><span class="pill">Tap a role — no password needed</span></p></div></div>`;return}
+<button class="role" onclick="login(1)"><span class="ric" style="background:#ede9fe">👑</span><b>Owner</b><span>Revenue, profit &amp; permissions</span></button>
+<button class="role" onclick="login(2)"><span class="ric" style="background:#dbeafe">🧭</span><b>Manager</b><span>Clients, campaigns &amp; invoices</span></button>
+<button class="role" onclick="login(3)"><span class="ric" style="background:#fce7f3">✨</span><b>Staff</b><span>Leads, content &amp; tasks</span></button></div>
+<div class="proof"><span><b>4.9★</b> rating (sample)</span><span><b>120+</b> campaigns</span><span><b>3.4x</b> avg. ROAS</span><span><b>₹1.2Cr+</b> ad spend</span></div></div></div>`;return}
 if(!can(view))view='dashboard';shell(VIEWS[view]());
 if(keep){const s=$('.search');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}}}
 </script>
