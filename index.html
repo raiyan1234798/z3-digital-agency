@@ -53,6 +53,59 @@ input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;bord
 .bnav button{background:transparent;color:#cbd5e1;border-radius:14px;padding:8px 2px;font-size:11px;font-weight:750}.bnav button.on{background:linear-gradient(135deg,var(--violet),#2563eb);color:#fff}.bnav i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}}
 @media(max-width:560px){.grid,.grid2,.grid3{grid-template-columns:1fr}.grid.keep2{grid-template-columns:1fr 1fr}.cal{grid-template-columns:repeat(2,1fr)}.kpi b{font-size:24px}}
 @media print{body>*{display:none}}
+/* Adaptive layout: 280px fold cover -> 1920px desktop, foldable segments, landscape */
+html{-webkit-text-size-adjust:100%}body{overflow-x:hidden;overflow-x:clip}
+img,svg,video{max-width:100%;height:auto}.app{grid-template-columns:clamp(220px,19vw,288px) minmax(0,1fr)}
+.main{min-width:0;width:100%;max-width:min(1600px,100%);padding:clamp(14px,2.4vw,32px);padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+.card,.tile,.deal,.day,.kpi{min-width:0;overflow-wrap:anywhere}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.grid3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}.grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.roles{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}.tw{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tw table{min-width:560px}.pipe{grid-template-columns:repeat(5,minmax(min(78vw,210px),1fr));scroll-snap-type:x proximity}.col{scroll-snap-align:start}
+.cal{grid-template-columns:repeat(auto-fit,minmax(min(100%,118px),1fr))}.search{flex:1 1 220px;max-width:420px}
+.top>div:first-child{min-width:0}.btn,.btn2{min-height:44px}.nav{min-height:44px}input,select,textarea{font-size:16px}
+@media(min-width:1600px){.main{max-width:1680px}.grid{grid-template-columns:repeat(4,1fr)}.hero{padding:36px}}
+@media(min-width:1920px){body{font-size:17px}.main{max-width:1760px}}
+@media(max-width:1180px){.app{grid-template-columns:228px minmax(0,1fr)}.side{padding:16px 10px}}
+@media(max-width:1024px) and (min-width:861px){.app{grid-template-columns:84px minmax(0,1fr)}.side{padding:16px 10px}.side h2,.side small,.grp,.nav span:last-child{display:none}.side .logo{justify-content:center;padding-bottom:12px}.nav{justify-content:center;padding:9px}.main{padding-bottom:32px}}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding:16px max(14px,env(safe-area-inset-right)) calc(104px + env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.bnav{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));max-width:680px;margin-inline:auto}
+.modal{place-items:end center;padding:0}.mbox{width:100%;max-height:94dvh;border-radius:24px 24px 0 0;padding:22px max(18px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+.tour{left:12px;right:12px;width:auto;bottom:calc(92px + env(safe-area-inset-bottom))}.toast{bottom:calc(92px + env(safe-area-inset-bottom));width:max-content}}
+@media(max-width:640px){.hero{padding:20px;border-radius:20px}.card{padding:16px;border-radius:17px}.top{align-items:flex-start}.top .row{width:100%}.top .btn,.top .btn2{flex:1 1 auto}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3,.grid2{grid-template-columns:1fr}.kpi b{font-size:clamp(20px,6vw,27px)}.cal{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lcard{padding:24px 18px;border-radius:24px}.login{padding:max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}}
+@media(max-width:420px){.grid{grid-template-columns:1fr}.grid.keep2{grid-template-columns:repeat(2,minmax(0,1fr))}.bnav button{font-size:10px;padding:7px 1px}.bnav i{font-size:17px}
+.tile{padding:13px;gap:10px}.tile .ic{width:40px;height:40px;flex-basis:40px}.sec h3{font-size:17px}.chip{padding:8px 11px}}
+@media(max-width:340px){.main{padding-inline:10px}.hero,.card{padding:14px}.lcard h1{font-size:28px}.mark{width:48px;height:48px}.role{padding:15px}
+.bnav{left:6px;right:6px;padding:6px;border-radius:17px}.bnav button{font-size:9px}.cal{grid-template-columns:1fr}.tw table{min-width:480px}}
+@media(max-width:300px){.grid.keep2{grid-template-columns:1fr}.top h1{font-size:23px}.btn,.btn2{width:100%}.bnav i{font-size:15px}}
+/* Foldables / dual-screen: keep content clear of hinge, use segment widths */
+@media(horizontal-viewport-segments:2){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}.main{padding-right:calc(env(viewport-segment-width 0 0,50vw) - 50vw + 24px);max-width:none}
+.bnav{right:auto;width:calc(env(viewport-segment-width 0 0,50vw) - 20px);margin:0}.grid,.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2{grid-template-columns:1fr}
+.modal{place-items:center start;padding-left:16px}.mbox{width:calc(env(viewport-segment-width 0 0,50vw) - 32px)}.tour{right:auto;width:calc(env(viewport-segment-width 0 0,50vw) - 32px)}}
+@media(vertical-viewport-segments:2){.main{padding-bottom:calc(env(viewport-segment-height 1 0,40dvh) + 24px)}.bnav{bottom:calc(env(viewport-segment-height 1 0,40dvh) + 10px)}.tour{bottom:calc(env(viewport-segment-height 1 0,40dvh) + 92px)}}
+@media(spanning:double-fold-vertical){.main{padding-right:calc(50vw + 24px)}}
+@media(spanning:double-fold-horizontal){.main{padding-bottom:calc(50dvh + 24px)}}
+/* Landscape phones / short screens */
+@media(orientation:landscape) and (max-height:520px){.login{place-items:start center;overflow:auto}.lcard{padding:20px}.lcard h1{margin:12px 0 5px}.roles{margin:16px 0}.role{padding:14px}
+.hero{padding:18px}.main{padding-top:14px}.bnav{max-width:560px}.bnav button{padding:5px 2px}.bnav i{display:inline-block;margin:0 4px 0 0;font-size:15px}
+.modal{place-items:center;padding:10px}.mbox{max-height:96dvh;border-radius:20px}.tour{max-height:calc(100dvh - 110px);overflow:auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Premium presence + micro-interactions */
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes glow{0%,100%{box-shadow:0 18px 45px #7c3aed55}50%{box-shadow:0 18px 60px #ec489977}}
+.lcard,.hero,.card,.tile{animation:rise .45s ease both}.card:nth-child(2){animation-delay:.05s}.card:nth-child(3){animation-delay:.1s}
+.btn,.btn2,.btnS,.chip,.role,.tile,.nav,.bnav button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.btn:hover,.role:hover,.tile:hover{transform:translateY(-2px)}.btn:active,.btn2:active,.role:active,.tile:active,.chip:active{transform:scale(.98)}
+.btn:focus-visible,.btn2:focus-visible,.role:focus-visible,.tile:focus-visible,.nav:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #06b6d488;outline-offset:2px}
+.proof{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.proof span{background:#ffffff14;border:1px solid #ffffff2a;border-radius:99px;padding:8px 13px;font-size:13px;font-weight:700;color:#e0e7ff}
+.proof b{color:#fff}.ctaRow{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.cta{background:#fff;color:#312e81;padding:12px 18px;border-radius:13px;font-weight:850;animation:glow 2.6s infinite}
+.cta2{background:#ffffff1c;color:#fff;border:1px solid #ffffff44;padding:12px 18px;border-radius:13px;font-weight:800}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-bottom:14px}
+.quote{font-size:15px;line-height:1.6}.stars{color:#f59e0b;letter-spacing:2px}.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;flex:0 0 42px}
+.hero{position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-110px;top:-170px;background:#ffffff14;border:44px solid #ffffff0d;pointer-events:none}
+@media(max-width:640px){.cta,.cta2{flex:1 1 100%;text-align:center}.proof span{flex:1 1 42%;text-align:center}}
 </style></head><body><div id="root"></div>
 <script>
 const $=s=>document.querySelector(s),fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN'),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -110,10 +163,13 @@ function table(head,rows){return `<div class="tw"><table><thead><tr>${head.map(h
 function tools(ph){return `<div class="row" style="margin-bottom:13px"><input class="search" placeholder="${ph}" value="${esc(query)}" oninput="query=this.value;render(true)"></div>`}
 const match=o=>JSON.stringify(o).toLowerCase().includes(query.toLowerCase());
 function vDashboard(){const roas=(campRev()/spend()).toFixed(2);
-return `<section class="hero"><span class="pill">DEMO · SAMPLE DATA</span><h2 style="margin-top:10px">Welcome back, ${esc(user.name)} 👋</h2><p>Clients, leads, Meta/Google/WhatsApp/Instagram campaigns, content, invoices and team — one agency command centre. WhatsApp/Instagram automation is demo-only.</p></section>
+return `<section class="hero"><span class="pill">DEMO · SAMPLE DATA</span><h2 style="margin-top:10px">Welcome back, ${esc(user.name)} 👋</h2><p>Clients, leads, Meta/Google/WhatsApp/Instagram campaigns, content, invoices and team — one agency command centre. WhatsApp/Instagram automation is demo-only.</p><div class="ctaRow"><button class="cta" onclick="go('leads')">🎯 Grow pipeline →</button><button class="cta2" onclick="go('campaigns')">View campaign ROAS</button><button class="cta2" onclick="go('enquiries')">Answer enquiries</button></div><div class="proof"><span><b>${roas}x</b> blended ROAS</span><span><b>${DB.clients.filter(c=>c.status=='Active').length}</b> active clients</span><span><b>${DB.campaigns.filter(c=>c.status=='Live').length}</b> live campaigns</span><span>★★★★★ <b>4.9</b> sample rating</span></div></section>
 <div class="grid keep2">${kpi('Revenue collected',fmt(rev()),DB.invoices.filter(i=>i.status=='Paid').length+' paid invoices','#059669')}
 ${kpi('Expenses',fmt(exp()),'Shown separately below','#dc2626')}${kpi('Profit',fmt(rev()-exp()),'Revenue − expenses','#6d28d9')}
 ${kpi('Ad spend / ROAS',fmt(spend()),roas+'x return on ad spend','#f59e0b')}</div>
+<div class="trust"><div class="card" style="margin:0"><div class="stars">★★★★★</div><p class="quote">“Leads, ads and billing finally in one place. Our follow-ups stopped slipping.”</p><div class="row" style="margin-top:12px"><span class="avatar" style="background:#6d28d9">S</span><span><b>Sample client</b><div class="mut">Boutique owner · demo testimonial</div></span></div></div>
+<div class="card" style="margin:0"><div class="stars">★★★★★</div><p class="quote">“WhatsApp enquiries answered fast, reports clients actually understand.”</p><div class="row" style="margin-top:12px"><span class="avatar" style="background:#059669">R</span><span><b>Sample client</b><div class="mut">Restaurant group · demo testimonial</div></span></div></div>
+<div class="card" style="margin:0"><h3>Why clients stay</h3><p class="mut" style="margin-top:8px">✓ Same-day enquiry response<br>✓ Weekly ROAS report on WhatsApp<br>✓ GST invoice + transparent spend</p><button class="btn" style="margin-top:13px" onclick="go('reports')">Send client report →</button></div></div>
 <div class="grid2"><div class="card"><div class="sec"><h3>💰 Profit & expenses — separate</h3><button class="btnS" onclick="go('finance')">Open</button></div>
 <p class="mut">Revenue</p><b style="font-size:22px">${fmt(rev())}</b><div class="bar" style="margin:8px 0 14px"><i style="width:100%"></i></div>
 <p class="mut">Expenses</p><b style="font-size:22px">${fmt(exp())}</b><div class="bar" style="margin:8px 0 14px"><i style="width:${exp()/rev()*100}%"></i></div>
@@ -166,7 +222,7 @@ function render(keep){if(!user){$('#root').innerHTML=`<div class="login"><div cl
 <button class="role" onclick="login(1)"><span class="ric" style="background:#ede9fe">👑</span><b>Owner</b><span>Revenue, profit, expenses, every module + permission control board</span></button>
 <button class="role" onclick="login(2)"><span class="ric" style="background:#dbeafe">🧭</span><b>Manager</b><span>Clients, campaigns, content, invoices, team tasks</span></button>
 <button class="role" onclick="login(3)"><span class="ric" style="background:#fce7f3">✨</span><b>Staff</b><span>Leads, content, enquiries and own tasks</span></button></div>
-<span class="pill">Tap a role — no password needed</span></div></div>`;return}
+<div class="proof"><span><b>4.9★</b> client rating (sample)</span><span><b>120+</b> campaigns managed</span><span><b>3.4x</b> avg. ROAS</span><span><b>₹1.2Cr+</b> ad spend handled</span></div><p style="margin-top:16px"><span class="pill">Tap a role — no password needed</span></p></div></div>`;return}
 if(!can(view))view='dashboard';shell(VIEWS[view]());
 if(keep){const s=$('.search');if(s){s.focus();s.setSelectionRange(s.value.length,s.value.length)}}}
 </script>
